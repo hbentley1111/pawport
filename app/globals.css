@@ -4289,3 +4289,35 @@ h3 { letter-spacing:-.025em; }
  .ep-profile .records-table td[data-label]::before { content:attr(data-label); display:block; color:#636366; font-size:11px; margin-bottom:5px; }
  .ep-profile .record-header-actions { flex-wrap:wrap; }
 }
+
+/* Owner workspace: consistent page hierarchy and grouped settings. */
+.ep-health,.ep-account,.ep-care { background:#f5f5f7; }
+.ep-health h1,.ep-account h1,.ep-care h1 { font-size:clamp(36px,5vw,56px); line-height:1.06; letter-spacing:-.055em; font-weight:700; }
+.ep-health .section-heading > div > p,.ep-account .account-heading .muted,.ep-care .care-heading .muted { font-size:15px; line-height:1.5; }
+.ep-health .health-layout { gap:24px; align-items:start; }
+.ep-health .health-vaccinations { display:grid; gap:14px; min-width:0; }
+.ep-health .ep-section-title { margin:0 0 4px; }
+.ep-health .health-record,.ep-health .document-library,.ep-account .account-card,.ep-care .routine-card { background:#fff; border:1px solid #e5e5ea; border-radius:22px; box-shadow:none; padding:24px; }
+.ep-health .health-record h2 { font-size:22px; }
+.ep-health .record-dates { background:#f5f5f7; padding:14px; border-radius:14px; }
+.ep-health .record-disclosure { border-top:1px solid #e5e5ea; padding:14px 0; }
+.ep-health .record-disclosure summary,.ep-trust-details summary { color:#005dcc; cursor:pointer; font-weight:600; min-height:36px; }
+.ep-trust-details { background:#fff; border:1px solid #e5e5ea; border-radius:16px; padding:16px; margin:20px 0; }
+.ep-health .document-item { padding:16px 0; border-bottom:1px solid #e5e5ea; overflow-wrap:anywhere; }
+.ep-account .account-grid { gap:16px; }
+.ep-settings-links { background:#fff; border:1px solid #e5e5ea; border-radius:22px; padding:20px; margin:20px 0; }
+.ep-settings-links h2 { font-size:22px; margin-bottom:12px; }
+.ep-settings-links a { display:flex; align-items:center; justify-content:space-between; min-height:52px; border-top:1px solid #e5e5ea; font-size:15px; color:#1d1d1f; font-weight:500; }
+.ep-settings-links a::after { content:"›"; font-size:24px; color:#8e8e93; }
+.ep-account .account-signout { background:#fff; border-radius:20px; padding:20px; }
+.ep-care .care-page-links { gap:12px; flex-wrap:wrap; }
+.ep-care .care-page-links > a { padding:12px 16px; border-radius:12px; background:#fff; color:#005dcc; font-weight:600; }
+@media(max-width:767px) {
+ .ep-health .health-layout,.ep-account .account-grid { display:grid; grid-template-columns:minmax(0,1fr); }
+ .ep-health .document-library { grid-row:1; }
+ .ep-health .health-record,.ep-health .document-library,.ep-account .account-card { padding:18px; }
+ .ep-health .section-heading,.ep-care .care-heading { flex-wrap:wrap; gap:16px; }
+ .ep-health .health-record .section-heading { align-items:flex-start; }
+ .ep-health .record-dates { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+ .ep-account .account-signout { flex-wrap:wrap; gap:16px; }
+}
