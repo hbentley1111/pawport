@@ -58,11 +58,11 @@ export function TodayDashboard({
   }, [refresh]);
   return (
     <main className="care-page today-page">
-      <header className="care-heading">
+      <header className="care-heading ep-home-heading">
         <div>
-          <p className="eyebrow">EVERPAW TODAY · {household}</p>
-          <h1>Better days, together.</h1>
-          <p className="muted">Your pets, their care, and everything that matters.</p>
+          <p className="eyebrow">TODAY · {household}</p>
+          <h1>Life with pets.</h1>
+          <p className="muted">All the little things that make a big difference.</p>
         </div>
         <Link className="document-link" href="/notifications">
           Notifications
@@ -81,7 +81,7 @@ export function TodayDashboard({
             <article className="everpaw-pet-card" key={p.id}>
               <Link className="everpaw-pet-main" href={`/pets/${p.id}`}>
                 <PetAvatar pet={p} />
-                <div><h3>{p.name}</h3><p>{p.species}</p></div>
+                <div><p className="ep-pet-label">YOUR COMPANION</p><h3>{p.name}</h3><p>{p.species}</p></div>
                 <ChevronRight size={20} aria-hidden="true" />
               </Link>
               <div className="everpaw-pet-actions">
@@ -93,6 +93,7 @@ export function TodayDashboard({
           <Link className="everpaw-add-pet" href="/pets/new"><Plus size={20} aria-hidden="true" /> Add a companion</Link>
         </div>
       </section>
+      <h2 className="ep-section-title">Explore EverPaw</h2>
       <section className="everpaw-quick-actions" aria-label="Quick access">
         {[
           { href: "/pets", label: "My pets", icon: PawPrint },
