@@ -38,9 +38,7 @@ export function HouseholdDashboard({
           <div>
             <p className="eyebrow">{household} · YOUR LITTLE FAMILY</p>
             <h1>
-              Every personality.
-              <br />
-              One happy home<span>.</span>
+              {recordsMode ? "Health records" : "Your companions"}<span>.</span>
             </h1>
             <p className="muted">
               {recordsMode
@@ -80,9 +78,9 @@ export function HouseholdDashboard({
         <div className="section-heading family-section">
           <div>
             <h2>
-              Your companions <span className="count-pill">{pets.length}</span>
+              {recordsMode ? "Choose a pet" : "Your pets"} <span className="count-pill">{pets.length}</span>
             </h2>
-            <p>A passport as individual as they are.</p>
+            <p>{recordsMode ? "Medical history and documents." : "Profiles, passports and care."}</p>
           </div>
           {pets.length < MAX_PETS ? (
             <Link href="/pets/new" className="button">
