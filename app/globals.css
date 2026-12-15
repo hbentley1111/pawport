@@ -4398,3 +4398,71 @@ h3 { letter-spacing:-.025em; }
  .ep-profile .share-card .button { width:100%; }
  .ep-profile-care { grid-template-columns:minmax(0,1fr); }
 }
+
+
+/* Vetara-inspired EverPaw design system. Existing routes and data remain intact. */
+:root { color-scheme:dark; --paper:#080f1b; --ink:#eaf2ff; --muted:#9aaabd; --line:#253346; --green:#34d399; --everpaw-blue:#38bdf8; --serif:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+body,.owner-app { background:#080f1b; color:var(--ink); }
+body { font-size:14px; letter-spacing:0; }
+h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
+.owner-app :is(.muted,.eyebrow,.fine-print,small),.muted,.eyebrow { color:#9aaabd; }
+.owner-app .app-global-header,.app-global-header { background:#080f1bf5; border-color:#253346; padding-block:10px; }
+.brand,.owner-app .brand { color:#f5f9ff; font-size:23px; letter-spacing:-.04em; }
+.brand-accent { color:#22d3ee; }
+.brand-icon,.owner-app .app-global-header .brand-icon { background:linear-gradient(135deg,#06b6d4,#2563eb); color:white; box-shadow:0 4px 18px #0ea5e933; }
+.owner-app :is(.app-desktop-nav,.app-mobile-nav) a { color:#9aaabd; }
+.owner-app :is(.app-desktop-nav,.app-mobile-nav) a[aria-current="page"] { color:#22d3ee; background:#122b40; }
+.owner-app .app-mobile-nav { background:#080f1bf5; border-color:#253346; box-shadow:none; }
+.owner-app .app-mobile-nav a { min-height:52px; font-size:11px; }
+.owner-app :is(.button,.button.secondary),.ep-entry-form .button { border-radius:10px; min-height:44px; }
+.owner-app .button:not(.secondary),.ep-entry-form .button:not(.secondary) { background:#2563eb; color:#fff; border-color:#2563eb; }
+.owner-app .button.secondary,.ep-entry-form .button.secondary { background:#152538; color:#67e8f9; border-color:#304359; }
+.owner-app :is(.document-link,.pet-tabs a[aria-current="page"],.care-page-links a),a.document-link { color:#67e8f9; }
+.owner-app .pet-tabs a[aria-current="page"] { background:#122b40; }
+.owner-app :is(.today-card,.today-empty,.today-week,.routine-card,.care-card,.quick-access-card,.companion-card,.account-card,.health-record,.document-library,.services-search-box,.service-card,.services-empty,.services-hero,.ep-settings-links,.account-signout,.ep-trust-details,.records-table-wrap,.privacy-card,.gentle-reminder,.stat,.share-card,.pet-cost-snapshot,.everpaw-quick-actions a,.everpaw-pet-card,.everpaw-add-pet,.record-dates,.care-page-links a,.ep-inbox code) { background:#101c2b; border:1px solid #253346; color:#eaf2ff; box-shadow:none; border-radius:14px; }
+.owner-app :is(.ep-health,.ep-account,.ep-care) { background:transparent; }
+.owner-app :is(.account-card,.health-record,.document-library,.routine-card,.care-card,.today-card,.services-hero,.ep-settings-links) { padding:16px; }
+.owner-app :is(.record-dates,.ep-trust-details) { padding:12px; }
+.owner-app :is(.record-disclosure,.document-item,.ep-settings-links a,.records-table td,.records-table th) { border-color:#253346; }
+.owner-app .ep-settings-links a { color:#eaf2ff; min-height:44px; }
+.owner-app :is(.everpaw-pet-actions a,.service-categories button,.services-view-tabs button) { background:#152538; color:#dbeafe; border-color:#304359; }
+.owner-app :is(.service-categories button,.services-view-tabs button)[aria-pressed="true"] { background:#123451; color:#67e8f9; }
+.owner-app :is(input:not([type=checkbox]):not([type=radio]),select,textarea),.ep-entry-form input { background:#0b1523; color:#eaf2ff; border-color:#34465c; }
+.owner-app :is(input,textarea)::placeholder,.ep-entry-form input::placeholder { color:#8fa1b7; }
+.owner-app :is(.page-heading,.care-heading,.ep-home-heading) { margin-block:12px 18px; }
+.owner-app :is(.page-heading,.care-heading,.ep-home-heading,.services-hero,.account-heading) h1,.ep-inbox h1,.ep-health h1 { font-size:clamp(28px,4vw,40px); line-height:1.12; }
+.owner-app :is(.section-heading h2,.ep-section-title,.ep-profile-care > h2) { font-size:19px; margin-block:0 10px; }
+.owner-app :is(.everpaw-family,.everpaw-quick-actions,.ep-profile-care) { margin-block:16px; gap:10px; }
+.owner-app .everpaw-quick-actions a { min-height:64px; padding:12px; gap:10px; }
+.owner-app .everpaw-quick-actions a svg { width:32px; height:32px; padding:6px; background:#123451; color:#67e8f9; }
+.owner-app .everpaw-pet-main { min-height:160px; padding:16px; }
+.owner-app .everpaw-pet-main h3 { font-size:27px; }
+.owner-app .everpaw-pet-actions { padding:8px; }
+.owner-app .ep-profile .passport-card { background:linear-gradient(125deg,#075985,#1d4ed8); border-radius:16px; box-shadow:none; }
+.owner-app .ep-profile .share-card h2 { font-size:20px; }
+.owner-app .ep-profile .stat > div > span,.owner-app .ep-profile .stat small { color:#a9b9cc; }
+.owner-app .ep-profile .stat strong { color:#f1f5ff; }
+.owner-app .ep-inbox { gap:12px; }
+.owner-app .ep-inbox .account-card { gap:10px; }
+.owner-app .ep-inbox pre { color:#dbeafe; }
+.ep-entry,.ep-entry-panel { background:#080f1b; color:#eaf2ff; }
+.ep-entry-hero { background:radial-gradient(ellipse at 80% 15%,#164e63,transparent 60%),linear-gradient(145deg,#080f1b,#12233c); }
+.ep-entry-copy h1 span { color:#22d3ee; }
+.ep-entry-form > p:not(.ep-kicker),.ep-entry-form > .ep-kicker,.ep-entry-trust { color:#9aaabd; }
+.ep-entry-form .auth-tabs { background:#101c2b; }
+.ep-entry-form .auth-tabs button { color:#9aaabd; }
+.ep-entry-form .auth-tabs button[aria-pressed="true"] { background:#123451; color:#67e8f9; }
+.ep-entry-form .field { color:#eaf2ff; }
+.ep-workspace-link { color:#67e8f9; background:#122b40; border:1px solid #253e56; padding:8px 12px; border-radius:9px; font-size:12px; font-weight:600; white-space:nowrap; }
+@media(max-width:767px) {
+ .owner-app .app-global-header { gap:8px; }
+ .owner-app .app-mobile-nav { display:flex; }
+ .owner-app .app-mobile-nav a[aria-current="page"] { background:transparent; color:#22d3ee; }
+ .owner-app .today-page { padding:14px 14px 24px; }
+ .owner-app .everpaw-quick-actions a { min-height:60px; }
+ .owner-app .everpaw-pet-main { min-height:160px; }
+ .ep-entry-hero { min-height:260px; }
+ .ep-entry-copy { margin:20px 0; }
+ .ep-entry-copy h1 { font-size:44px; }
+ .ep-entry-panel { padding:24px; }
+}
