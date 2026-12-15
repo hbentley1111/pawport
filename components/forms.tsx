@@ -113,7 +113,7 @@ function CredentialsForm({ signup }: { signup: boolean }) {
       />
       <Feedback state={state} />
       <Submit>
-        {signup ? "Create your account" : "Welcome back"}{" "}
+        {signup ? "Create your account" : "Sign in"}{" "}
         <ArrowUpRight size={17} />
       </Submit>
     </form>
@@ -191,7 +191,7 @@ export function PetForm({ pet }: { pet?: Pet }) {
       />
       <Feedback state={state} />
       <Submit>
-        {pet ? "Save profile" : "Create PetThread Pass"}{" "}
+        {pet ? "Save profile" : "Create EverPaw Passport"}{" "}
         <ArrowUpRight size={17} />
       </Submit>
     </form>
@@ -227,7 +227,7 @@ function Modal({
     >
       <div className="modal-head">
         <div>
-          <p className="eyebrow">PETTHREAD PASS</p>
+          <p className="eyebrow">EVERPAW PASSPORT</p>
           <h2 id={titleId}>{title}</h2>
         </div>
         <button
@@ -335,7 +335,7 @@ export function ShareButton({
   return (
     <>
       <button className="button" onClick={() => setOpen(true)}>
-        Share PetThread Pass <ArrowUpRight size={17} />
+        Share EverPaw Passport <ArrowUpRight size={17} />
       </button>
       {open && (
         <Modal
