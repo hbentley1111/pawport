@@ -4,22 +4,23 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#f7f6ef",
 };
 export const metadata: Metadata = {
-  title: "PetThread | Everything your pet needs, connected.",
-  applicationName: "PetThread",
+  title: "EverPaw | A lifetime of better care.",
+  applicationName: "EverPaw",
   description:
-    "PetThread brings your pet’s records, care, appointments, providers, insurance, costs and life history together in one connected place.",
+    "EverPaw brings your pet’s records, care, appointments, providers, insurance, costs and life history together in one connected place.",
   openGraph: {
-    title: "PetThread | Everything your pet needs, connected.",
+    title: "EverPaw | A lifetime of better care.",
     description:
-      "PetThread brings your pet’s records, care, appointments, providers, insurance, costs and life history together in one connected place.",
-    siteName: "PetThread",
+      "EverPaw brings your pet’s records, care, appointments, providers, insurance, costs and life history together in one connected place.",
+    siteName: "EverPaw",
   },
   twitter: {
     card: "summary",
-    title: "PetThread | Everything your pet needs, connected.",
-    description: "PetThread is the connected operating layer for a pet’s life.",
+    title: "EverPaw | A lifetime of better care.",
+    description: "EverPaw is the connected operating layer for a pet’s life.",
   },
   robots: { index: false, follow: false },
 };
