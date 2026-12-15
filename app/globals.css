@@ -4321,3 +4321,19 @@ h3 { letter-spacing:-.025em; }
  .ep-health .record-dates { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
  .ep-account .account-signout { flex-wrap:wrap; gap:16px; }
 }
+
+.ep-services .services-hero { background:#fff; border:0; border-radius:24px; padding:32px; color:#1d1d1f; }
+.ep-services .services-hero h1 { font-size:clamp(40px,6vw,64px); font-weight:700; letter-spacing:-.06em; line-height:1.05; }
+.ep-services .services-hero-art { display:none; }
+.ep-services .services-search-box,.ep-services .service-card,.ep-services .services-empty { background:#fff; border:1px solid #e5e5ea; border-radius:22px; box-shadow:none; }
+.ep-services .service-categories { gap:10px; }
+.ep-services .service-categories button { border-radius:16px; background:#fff; border:1px solid #e5e5ea; min-height:48px; color:#1d1d1f; }
+.ep-services .service-categories button[aria-pressed="true"] { background:#171c25; color:#fff; border-color:#171c25; }
+.ep-services .services-view-tabs button[aria-pressed="true"] { background:#e5efff; color:#005dcc; }
+@media(max-width:767px) {
+ .ep-services .services-hero { padding:24px 20px; }
+ .ep-services .services-hero h1 { font-size:42px; }
+ .ep-services .service-categories { display:flex; overflow-x:auto; flex-wrap:nowrap; padding:4px 0 12px; }
+ .ep-services .service-categories button { flex-shrink:0; white-space:nowrap; }
+ .ep-services .services-search-box input,.ep-services .services-search-box select { font-size:16px; min-height:46px; }
+}
