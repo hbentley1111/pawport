@@ -1,0 +1,32 @@
+import { inboxAdmin, envelope, verifyEnvelope } from "@/lib/inbox-processing";
+import { createHash } from "node:crypto";
+export const runtime="nodejs";
+export async function POST(req:Request){
+ const secret=process.env.EVERPAW_INBOX_WEBHOOK_SECRET;
+ if(process.env.EVERPAW_INBOX_INGEST!=="true"||!secret||!process.env.EVERPAW_INBOX_DOMAIN) return new Response("Disabled",{status:503});
+ const reader=req.body?.getReader(); if(!reader)return new Response("Invalid",{status:400});
+ const chunks:Uint8Array[]=[];let size=0;
+ while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>4000000){await reader.cancel();return new Response("Too large",{status:413});}chunks.push(value);}
+ const raw=Buffer.concat(chunks).toString("utf8");
+ if(!verifyEnvelope(raw,req.headers.get("x-inbox-timestamp")||"",req.headers.get("x-inbox-signature")||"",secret))return new Response("Unauthorized",{status:401});
+ let parsed;try{parsed=envelope.safeParse(JSON.parse(raw));}catch{return new Response("Invalid",{status:400});}
+ if(!parsed.success)return new Response("Invalid",{status:400});
+ const e=parsed.data;const [token,domain]=e.recipient.toLowerCase().split("@");
+ if(domain!==process.env.EVERPAW_INBOX_DOMAIN||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(token))return new Response(null,{status:202});
+ const files=e.attachments.map(a=>({...a,bytes:Buffer.from(a.base64,"base64")}));
+ if(files.some(a=>!a.bytes.length||a.bytes.length>4000000||a.bytes.toString("base64")!==a.base64||!(a.mime==="application/pdf"?a.bytes.subarray(0,5).toString()==="%PDF-":a.mime==="image/jpeg"?a.bytes.subarray(0,3).toString("hex")==="ffd8ff":a.bytes.subarray(0,8).toString("hex")==="89504e470d0a1a0a")))return new Response("Invalid attachment",{status:400});
+ const db=inboxAdmin();
+ const alias=await db.from("pet_email_aliases").select("pet_id").eq("token",token).maybeSingle();
+ if(alias.error)return new Response("Retry",{status:503});if(!alias.data)return new Response(null,{status:202});
+ const petId=alias.data.pet_id;
+ const inserted=await db.from("inbound_emails").upsert({pet_id:petId,message_key:e.messageId,sender:e.sender,subject:e.subject,body:e.body,simulated:false},{onConflict:"pet_id,message_key",ignoreDuplicates:true}).select("id").maybeSingle();
+ if(inserted.error)return new Response("Retry",{status:503});
+ const existing=inserted.data?inserted:await db.from("inbound_emails").select("id").eq("pet_id",petId).eq("message_key",e.messageId).eq("simulated",false).single();
+ if(existing.error||!existing.data)return new Response("Retry",{status:503});
+ const id=existing.data.id;
+ for(const a of files){const hash=createHash("sha256").update(a.bytes).digest("hex");const path=petId+"/"+id+"/"+hash;
+ const upload=await db.storage.from("inbox-quarantine").upload(path,a.bytes,{contentType:a.mime,upsert:true});if(upload.error)return new Response("Retry",{status:503});
+ const saved=await db.from("inbox_attachments").upsert({email_id:id,object_path:path,filename:a.filename,mime_type:a.mime,byte_size:a.bytes.length,sha256:hash},{onConflict:"email_id,sha256",ignoreDuplicates:true});if(saved.error)return new Response("Retry",{status:503});}
+ const job=await db.from("inbox_processing_jobs").upsert({email_id:id},{onConflict:"email_id",ignoreDuplicates:true});
+ return new Response(null,{status:job.error?503:202});
+}
