@@ -19,7 +19,7 @@ export default async function Login({
             connected.
           </h1>
           <p>
-            PetThread is the connected operating layer
+            EverPaw brings care and memories together
             <br />
             for a pet’s life.
           </p>
@@ -31,7 +31,7 @@ export default async function Login({
       </div>
       <div className="auth-form-area">
         <div className="auth-form-card">
-          <p className="eyebrow">WELCOME TO PETTHREAD</p>
+          <p className="eyebrow">WELCOME TO EVERPAW</p>
           <h2>Good care starts here.</h2>
           <p className="muted">You bring the love. We’ll keep the records.</p>
           {error && (
