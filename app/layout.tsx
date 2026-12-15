@@ -9,6 +9,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "EverPaw | A lifetime of better care.",
   applicationName: "EverPaw",
+  appleWebApp: { capable: true, title: "EverPaw", statusBarStyle: "default" },
   description:
     "EverPaw brings your pet’s records, care, appointments, providers, insurance, costs and life history together in one connected place.",
   openGraph: {
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "EverPaw | A lifetime of better care.",
-    description: "EverPaw is the connected operating layer for a pet’s life.",
+    description: "Your pet’s health, identity and care in one place.",
   },
   robots: { index: false, follow: false },
 };
