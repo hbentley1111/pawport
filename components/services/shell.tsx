@@ -4,7 +4,7 @@ import { PawPrint } from "lucide-react";
 export function ServicesShell({ children }: { children: React.ReactNode }) {
   return (
     <OwnerAppFrame>
-      <main className="services-page">
+      <main className="services-page ep-services">
         {children}
         <footer className="services-footer">
           <PawPrint size={16} /> A little peace of mind, close to home.
