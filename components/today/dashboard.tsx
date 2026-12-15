@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { FileHeart, CalendarDays, MapPin, PawPrint } from "lucide-react";
+import { FileHeart, CalendarDays, MapPin, PawPrint, Plus, ChevronRight, QrCode } from "lucide-react";
+import { PetAvatar } from "../pet-avatar";
 import { useCallback, useEffect, useState } from "react";
 import type { TodayResult } from "@/lib/today/schema";
 import { useLocalZone } from "../care/local-time";
@@ -60,8 +61,8 @@ export function TodayDashboard({
       <header className="care-heading">
         <div>
           <p className="eyebrow">EVERPAW TODAY · {household}</p>
-          <h1>A little peace of mind.</h1>
-          <p className="muted">What needs your attention, all in one place.</p>
+          <h1>Better days, together.</h1>
+          <p className="muted">Your pets, their care, and everything that matters.</p>
         </div>
         <Link className="document-link" href="/notifications">
           Notifications
@@ -70,14 +71,28 @@ export function TodayDashboard({
             : ""}
         </Link>
       </header>
-      <div className="today-pet-links" aria-label="Your pets">
-        {pets.map((p) => (
-          <Link key={p.id} href={`/pets/${p.id}`}>
-            {p.name}
-          </Link>
-        ))}
-        <Link href="/pets/new">+ Add pet</Link>
-      </div>
+      <section className="everpaw-family" aria-label="Your pets">
+        <div className="section-heading">
+          <h2>Your companions</h2>
+          <Link className="document-link" href="/pets">View all</Link>
+        </div>
+        <div className="everpaw-pet-grid">
+          {pets.map((p) => (
+            <article className="everpaw-pet-card" key={p.id}>
+              <Link className="everpaw-pet-main" href={`/pets/${p.id}`}>
+                <PetAvatar pet={p} />
+                <div><h3>{p.name}</h3><p>{p.species}</p></div>
+                <ChevronRight size={20} aria-hidden="true" />
+              </Link>
+              <div className="everpaw-pet-actions">
+                <Link href={`/pets/${p.id}#sharing`}><QrCode size={18} aria-hidden="true" /> Passport</Link>
+                <Link href={`/pets/${p.id}/records`}><FileHeart size={18} aria-hidden="true" /> Records</Link>
+              </div>
+            </article>
+          ))}
+          <Link className="everpaw-add-pet" href="/pets/new"><Plus size={20} aria-hidden="true" /> Add a companion</Link>
+        </div>
+      </section>
       <section className="everpaw-quick-actions" aria-label="Quick access">
         {[
           { href: "/pets", label: "My pets", icon: PawPrint },
