@@ -4337,3 +4337,11 @@ h3 { letter-spacing:-.025em; }
  .ep-services .service-categories button { flex-shrink:0; white-space:nowrap; }
  .ep-services .services-search-box input,.ep-services .services-search-box select { font-size:16px; min-height:46px; }
 }
+
+.ep-inbox { display:grid; gap:20px; max-width:860px; margin:auto; }
+.ep-inbox .account-card { background:white; border:1px solid #e5e5ea; border-radius:24px; padding:24px; display:grid; gap:14px; }
+.ep-inbox h1 { font-size:clamp(36px,5vw,56px); letter-spacing:-.05em; }
+.ep-inbox code { background:#f5f5f7; padding:16px; border-radius:12px; }
+.ep-inbox .routine-card { padding:18px; border:1px solid #e5e5ea; border-radius:16px; display:grid; gap:10px; }
+.ep-inbox form { display:flex; flex-wrap:wrap; gap:10px; }
+.ep-inbox .button { min-height:44px; }
