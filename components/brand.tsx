@@ -6,7 +6,7 @@ export function Brand() {
       <span className="brand-icon">
         <PawPrint size={23} fill="currentColor" aria-hidden="true" />
       </span>
-      EverPaw
+      <span>Ever<span className="brand-accent">Paw</span></span>
     </Link>
   );
 }
