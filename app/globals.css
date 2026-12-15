@@ -4241,3 +4241,51 @@ h3 { letter-spacing:-.025em; }
  .everpaw-quick-actions a { min-height:86px; padding:12px; gap:9px; font-size:13px; }
  .everpaw-quick-actions a svg { width:36px; height:36px; padding:7px; }
 }
+
+/* Profile and passport: identity first, readable records on small screens. */
+.ep-profile .page-heading { margin:32px 0 24px; }
+.ep-profile .page-heading h1 { font-size:clamp(42px,6vw,68px); line-height:1.04; letter-spacing:-.06em; }
+.ep-profile .overview-grid { margin-top:24px; gap:16px; }
+.ep-profile .passport-card { background:linear-gradient(135deg,#18232f,#344b55); color:#fff; border:0; border-radius:26px; padding:26px; box-shadow:0 16px 36px #17232f20; }
+.ep-profile .passport-card :is(.passport-top,.passport-private,.pet-label,.pet-identity p,.pet-details span,.pet-details strong,.passport-bottom,.passport-stamp,.pet-name-dot) { color:#e5edf1; }
+.ep-profile .passport-card .pet-identity h2 { color:white; font-size:42px; font-weight:700; }
+.ep-profile .passport-card .pet-details { border-color:#ffffff30; }
+.ep-profile .passport-card .passport-bottom { border-color:#ffffff30; }
+.ep-profile .passport-card .companion-avatar { border-radius:22px; overflow:hidden; }
+.ep-profile .share-card,.ep-profile .stat,.ep-profile .records-table-wrap,.ep-profile .privacy-card,.ep-profile .gentle-reminder { background:white; border:1px solid #e5e5ea; border-radius:22px; box-shadow:none; }
+.ep-profile .share-card { padding:26px; }
+.ep-profile .share-card h2 { font-size:30px; }
+.ep-profile .stats-grid { gap:12px; margin:20px 0; }
+.ep-profile .stat { padding:20px; }
+.ep-profile .stat strong { font-size:30px; }
+.ep-profile-care { display:grid; gap:16px; margin:32px 0; }
+.ep-profile-care > h2 { font-size:26px; }
+.ep-entry-form .auth-tabs { display:flex; background:#f2f2f7; border-radius:12px; padding:4px; gap:4px; margin:24px 0; }
+.ep-entry-form .auth-tabs button { flex:1; border:0; border-radius:9px; min-height:42px; color:#636366; background:transparent; }
+.ep-entry-form .auth-tabs button[aria-pressed="true"] { background:#fff; color:#171c25; box-shadow:0 2px 8px #00000012; font-weight:600; }
+.ep-entry-form .field { font-size:14px; }
+.ep-entry-form .field input { width:100%; background:#fafafa; border:1px solid #d1d1d6; padding:14px; }
+.ep-entry-form .form-stack { gap:18px; }
+.ep-entry-form .form-stack .button { width:100%; justify-content:center; }
+@media(max-width:767px) {
+ .ep-profile .page-heading { margin:16px 0 24px; }
+ .ep-profile .page-heading h1 { font-size:44px; }
+ .ep-profile .overview-grid { display:grid; grid-template-columns:minmax(0,1fr); }
+ .ep-profile .passport-card { padding:20px; min-height:0; }
+ .ep-profile .passport-stamp { display:none; }
+ .ep-profile .pet-identity { gap:14px; }
+ .ep-profile .pet-identity .companion-avatar { width:90px; height:90px; flex-shrink:0; }
+ .ep-profile .pet-details { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+ .ep-profile .pet-details > div:last-child { grid-column:1/-1; overflow-wrap:anywhere; }
+ .ep-profile .stats-grid { display:grid; grid-template-columns:1fr; }
+ .ep-profile .stat { padding:16px; }
+ .ep-profile .records-table-wrap { overflow:visible; padding:0; }
+ .ep-profile .records-table { display:block; min-width:0; width:100%; }
+ .ep-profile .records-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .ep-profile .records-table tbody { display:block; }
+ .ep-profile .records-table tr { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:18px; border-bottom:1px solid #e5e5ea; }
+ .ep-profile .records-table td { display:block; min-width:0; padding:0; border:0; white-space:normal; }
+ .ep-profile .records-table td:first-child { grid-column:1/-1; padding-bottom:8px; }
+ .ep-profile .records-table td[data-label]::before { content:attr(data-label); display:block; color:#636366; font-size:11px; margin-bottom:5px; }
+ .ep-profile .record-header-actions { flex-wrap:wrap; }
+}
