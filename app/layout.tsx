@@ -4,7 +4,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f7f6ef",
+  themeColor: "#f2f2f7",
 };
 export const metadata: Metadata = {
   title: "EverPaw | A lifetime of better care.",
