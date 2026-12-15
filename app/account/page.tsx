@@ -19,14 +19,14 @@ export default async function AccountPage() {
   const profile = accountProfile(user.user_metadata);
   return (
     <OwnerAppFrame>
-      <main className="setup-page account-page">
+      <main className="setup-page account-page ep-account">
         <div className="account-container">
           <Link href="/" className="account-back">
             <ArrowLeft size={15} /> Back to overview
           </Link>
           <div className="account-heading">
             <p className="eyebrow">YOUR ACCOUNT</p>
-            <h1>A little space for you.</h1>
+            <h1>Settings</h1>
             <p className="muted">
               Manage your personal details and keep your account secure.
             </p>
@@ -37,9 +37,6 @@ export default async function AccountPage() {
                 <UserRound size={22} />
               </span>
               <h2 id="details-title">Account holder</h2>
-              <Link href="/costs">Costs &amp; planning</Link>
-              <Link href="/quotes">Provider quotes</Link>
-              <Link href="/insurance">Insurance &amp; coverage</Link>
               <p className="muted">
                 These details are private and never appear on a shared pet
                 passport.
@@ -61,12 +58,17 @@ export default async function AccountPage() {
               <PasswordForm />
             </section>
           </div>
+          <section className="ep-settings-links"><h2>Care & services</h2>
+          <Link href="/costs">Costs &amp; planning</Link>
+          <Link href="/quotes">Provider quotes</Link>
+          <Link href="/insurance">Insurance &amp; coverage</Link>
           <Link className="document-link" href="/services">
             Discover local pet services
           </Link>
           <Link className="document-link" href="/connections">
             Provider scheduling connections
           </Link>
+          </section><section className="ep-settings-links"><h2>Business tools</h2>
           <Link className="document-link" href="/provider">
             Provider verification workspace
           </Link>
@@ -80,10 +82,11 @@ export default async function AccountPage() {
           <Link className="document-link" href="/provider/businesses">
             Business profiles
           </Link>
+          </section>
           <div className="account-signout">
             <div>
-              <h3>All done for now?</h3>
-              <p className="muted">Sign out of your PetThread account.</p>
+              <h3>Sign out</h3>
+              <p className="muted">Sign out of your EverPaw account.</p>
             </div>
             <form action={signOut}>
               <Submit>
