@@ -4087,3 +4087,27 @@ html:has(.owner-app) {
     margin: auto;
   }
 }
+
+/* EverPaw mobile foundation — existing routes and care workflows retained. */
+.everpaw-quick-actions { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:24px 0 32px; }
+.everpaw-quick-actions a { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:12px; min-height:100px; padding:18px; background:#fff; border:1px solid #dce5d8; border-radius:20px; color:#244d3b; font-size:14px; font-weight:600; }
+.everpaw-quick-actions a:hover { background:#edf3e8; }
+.everpaw-quick-actions a:focus-visible { outline:3px solid #427653; outline-offset:3px; }
+.owner-app .app-global-header .brand-icon { background:#244d3b; color:#fff; transform:none; border-radius:14px; }
+@media (max-width:767px) {
+  .owner-app { background:#f7f6ef; }
+  .owner-app .app-global-header { padding-top:calc(12px + env(safe-area-inset-top, 0px)); background:#f7f6eff5; }
+  .owner-app .app-mobile-nav { background:#fff; border-radius:20px 20px 0 0; box-shadow:0 -6px 28px #233f3710; }
+  .owner-app .app-mobile-nav a { font-size:12px; min-height:56px; }
+  .owner-app .app-mobile-nav a[aria-current="page"] { background:#e1ebdc; color:#244d3b; }
+  .today-page { padding:20px 16px 36px; }
+  .today-page .care-heading { align-items:flex-start; flex-wrap:wrap; gap:12px; margin:8px 0 20px; }
+  .today-page .care-heading h1 { font-size:clamp(30px,8vw,38px); }
+  .today-page .muted { font-size:14px; color:#53685a; }
+  .today-pet-links a { min-height:44px; display:inline-flex; align-items:center; background:#fff; font-size:14px; }
+  .everpaw-quick-actions { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:18px 0 28px; }
+  .everpaw-quick-actions a { min-height:96px; padding:16px; }
+  .today-page .today-card { background:#fff; border-radius:20px; }
+  .owner-app :where(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
