@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { FileHeart, CalendarDays, MapPin, PawPrint } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import type { TodayResult } from "@/lib/today/schema";
 import { useLocalZone } from "../care/local-time";
@@ -58,7 +59,7 @@ export function TodayDashboard({
     <main className="care-page today-page">
       <header className="care-heading">
         <div>
-          <p className="eyebrow">PETTHREAD TODAY · {household}</p>
+          <p className="eyebrow">EVERPAW TODAY · {household}</p>
           <h1>A little peace of mind.</h1>
           <p className="muted">What needs your attention, all in one place.</p>
         </div>
@@ -77,6 +78,19 @@ export function TodayDashboard({
         ))}
         <Link href="/pets/new">+ Add pet</Link>
       </div>
+      <section className="everpaw-quick-actions" aria-label="Quick access">
+        {[
+          { href: "/pets", label: "My pets", icon: PawPrint },
+          { href: "/records", label: "Health records", icon: FileHeart },
+          { href: "/care", label: "Care & visits", icon: CalendarDays },
+          { href: "/services", label: "Find services", icon: MapPin },
+        ].map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href}>
+            <Icon size={24} aria-hidden="true" />
+            <span>{label}</span>
+          </Link>
+        ))}
+      </section>
       {error ? (
         <p role="status" className="feedback">
           {error}{" "}
