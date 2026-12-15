@@ -11,7 +11,7 @@ export function TodayEmpty({ fresh }: { fresh: boolean }) {
       <h2>{fresh ? "You're all set." : "All caught up."}</h2>
       <p>
         {fresh
-          ? "Add a care routine, appointment, health record, or moment and PetThread will start keeping track."
+          ? "Add a care routine, appointment, health record, or moment and EverPaw will start keeping track."
           : "Nothing needs your attention today."}
       </p>
     </div>
