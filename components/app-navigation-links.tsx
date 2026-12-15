@@ -50,7 +50,7 @@ export function AppNavigationLinks({
   mobile?: boolean;
 }) {
   const selected = activeAppSection(pathname);
-  const active = mobile && selected === "Records" ? "Care" : selected;
+  const active = selected;
   return (
     <nav
       className={mobile ? "app-mobile-nav" : "app-desktop-nav"}
@@ -59,7 +59,7 @@ export function AppNavigationLinks({
       }
     >
       {items
-        .filter((item) => !mobile || item.label !== "Records")
+        
         .map(({ label, href, icon: Icon }) => (
           <Link
             key={label}
