@@ -184,7 +184,7 @@ export function Dashboard({
               </div>
             </header>
           )}
-          <main className="dashboard">
+          <main className="dashboard ep-profile">
             {demo && (
               <div className="preview-banner">
                 <span>
@@ -197,13 +197,12 @@ export function Dashboard({
             )}
             <div className="page-heading">
               <div>
-                <p className="eyebrow">A LITTLE ORGANIZATION. A LOT OF LOVE.</p>
+                <p className="eyebrow">YOUR PET’S PROFILE</p>
                 <h1>
-                  Their best life, together<span>.</span>
+                  {pet.name}<span>.</span>
                 </h1>
                 <p>
-                  Everything you need to care for {pet.name}, in one happy
-                  place.
+                  Health, identity and care in one place.
                 </p>
               </div>
               <span className="today">
@@ -220,41 +219,7 @@ export function Dashboard({
                   </Link>
                 </div>
                 <PetNavigation petId={pet.id} />
-                <PetPreventiveCard petId={pet.id} petName={pet.name} />
-                <section className="routine-card">
-                  <h2>Insurance &amp; coverage</h2>
-                  {coveragePlans === null ? (
-                    <p>Coverage summary unavailable.</p>
-                  ) : coveragePlans.length ? (
-                    coveragePlans
-                      .slice(0, 2)
-                      .map((plan) => (
-                        <CoverageCard key={plan.planId} plan={plan} />
-                      ))
-                  ) : (
-                    <>
-                      <p>No coverage information added.</p>
-                      <Link href={`/pets/${pet.id}/insurance/new`}>
-                        Add insurance or wellness plan
-                      </Link>
-                    </>
-                  )}
-                  <Link href={`/pets/${pet.id}/insurance`}>View coverage</Link>
-                </section>
-                <CareComingUp
-                  plans={carePlans}
-                  pets={[pet]}
-                  petId={pet.id}
-                  now={new Date().getTime()}
-                />
-                <RecentActivity events={recentActivity} petId={pet.id} />
-                <OpeningsSummary watches={openings} petId={pet.id} />
-                <UpcomingCare
-                  appointments={appointments}
-                  pets={[pet]}
-                  petId={pet.id}
-                  now={new Date().getTime()}
-                />
+
               </>
             )}
             <div className="overview-grid">
@@ -271,7 +236,7 @@ export function Dashboard({
                   <PetAvatar pet={pet} />
                   <div>
                     <span className="pet-label">
-                      YOUR VERY GOOD{" "}
+                      
                       {pet.species === "Dog"
                         ? "DOG"
                         : pet.species === "Cat"
@@ -325,9 +290,7 @@ export function Dashboard({
                 </div>
                 <span className="eyebrow">READY WHEN LIFE HAPPENS</span>
                 <h2>
-                  One passport.
-                  <br />
-                  Wherever they go.
+                  Share securely.
                 </h2>
                 <p>
                   At the vet, with the sitter, or off on an adventure. Share the
@@ -388,6 +351,46 @@ export function Dashboard({
               </div>
             </div>
             {!demo && (
+              <section className="ep-profile-care" aria-label="Ongoing care">
+                <h2>Care & wellbeing</h2>
+                <PetPreventiveCard petId={pet.id} petName={pet.name} />
+                <section className="routine-card">
+                  <h2>Insurance &amp; coverage</h2>
+                  {coveragePlans === null ? (
+                    <p>Coverage summary unavailable.</p>
+                  ) : coveragePlans.length ? (
+                    coveragePlans
+                      .slice(0, 2)
+                      .map((plan) => (
+                        <CoverageCard key={plan.planId} plan={plan} />
+                      ))
+                  ) : (
+                    <>
+                      <p>No coverage information added.</p>
+                      <Link href={`/pets/${pet.id}/insurance/new`}>
+                        Add insurance or wellness plan
+                      </Link>
+                    </>
+                  )}
+                  <Link href={`/pets/${pet.id}/insurance`}>View coverage</Link>
+                </section>
+                <CareComingUp
+                  plans={carePlans}
+                  pets={[pet]}
+                  petId={pet.id}
+                  now={new Date().getTime()}
+                />
+                <RecentActivity events={recentActivity} petId={pet.id} />
+                <OpeningsSummary watches={openings} petId={pet.id} />
+                <UpcomingCare
+                  appointments={appointments}
+                  pets={[pet]}
+                  petId={pet.id}
+                  now={new Date().getTime()}
+                />
+              </section>
+            )}
+            {!demo && (
               <PetCareCostSnapshot
                 petId={pet.id}
                 year={costYear}
@@ -398,10 +401,10 @@ export function Dashboard({
               <div className="section-heading">
                 <div>
                   <h2>
-                    A healthy paper trail
+                    Vaccinations
                     <span className="count-pill">{vaccinations.length}</span>
                   </h2>
-                  <p>The little records that make a big difference.</p>
+                  <p>Recorded vaccinations and their verification status.</p>
                 </div>
                 <div className="record-header-actions">
                   <Link
@@ -440,9 +443,9 @@ export function Dashboard({
                               </div>
                             </div>
                           </td>
-                          <td>{formatDate(v.administered_on)}</td>
-                          <td>{formatDate(v.due_on)}</td>
-                          <td>
+                          <td data-label="Administered">{formatDate(v.administered_on)}</td>
+                          <td data-label="Next due">{formatDate(v.due_on)}</td>
+                          <td data-label="Status">
                             <span
                               className={`status ${status === "Overdue" ? "overdue" : status === "Due soon" ? "due" : "recorded"}`}
                             >
@@ -450,7 +453,7 @@ export function Dashboard({
                               {status}
                             </span>
                           </td>
-                          <td>
+                          <td data-label="Verification">
                             <TrustBadge trust={v} />
                           </td>
                         </tr>
