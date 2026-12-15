@@ -25,12 +25,12 @@ export default async function Care() {
   ]);
   return (
     <AppFrame>
-      <main className="care-page">
+      <main className="care-page ep-care">
         <header className="care-heading">
           <div>
             <p className="eyebrow">CARE</p>
-            <h1>A little less to remember.</h1>
-            <p className="muted">Keep up with everything your pets need.</p>
+            <h1>Care & appointments</h1>
+            <p className="muted">Manage upcoming visits, routines and reminders.</p>
           </div>
           <Link href="/care/plans/new" className="button">
             Add care routine
@@ -58,8 +58,8 @@ export default async function Care() {
             Add appointment
           </Link>
         </div>
-        <PreventiveLoader />
         <CareComingUp plans={plans} pets={pets} now={new Date().getTime()} />
+        <PreventiveLoader />
         {!!notifications?.length && (
           <section className="routine-summary">
             <h2>Care reminders</h2>
