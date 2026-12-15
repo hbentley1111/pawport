@@ -181,16 +181,12 @@ export function ServicesSearch({
     <>
       <section className="services-hero">
         <div>
-          <p className="eyebrow">GOOD PEOPLE. GREAT CARE. CLOSE TO HOME.</p>
+          <p className="eyebrow">EXPLORE YOUR NEIGHBORHOOD</p>
           <h1>
-            Find trusted pet care
-            <br />
-            near you<span>.</span>
+            Find pet care<span>.</span>
           </h1>
           <p>
-            From everyday walks to life’s unexpected moments.
-            <br className="desktop-break" /> Find your people, with a little
-            help from the PetThread community.
+            Discover vets, groomers, boarding and more near you.
           </p>
         </div>
         <div className="services-hero-art" aria-hidden="true">
@@ -208,14 +204,14 @@ export function ServicesSearch({
           <strong>Live local discovery is not connected yet.</strong>
           <p>
             This feature needs its Google Maps configuration. Your existing
-            PetThread features are available as usual.
+            EverPaw features are available as usual.
           </p>
         </div>
       )}
       {!member && (
         <div className="service-notice">
           <Link className="document-link" href="/login">
-            Sign in to find local care, save places, and write PetThread
+            Sign in to find local care, save places, and write EverPaw
             reviews.
           </Link>
         </div>
@@ -328,7 +324,7 @@ export function ServicesSearch({
       )}
       <div className="services-results-heading">
         <h2>
-          {view === "saved" ? "Your saved places" : "Care around the corner"}
+          {view === "saved" ? "Your saved places" : "Nearby services"}
         </h2>
         <div className="services-view-tabs">
           <button
@@ -358,7 +354,7 @@ export function ServicesSearch({
       {pending && (
         <div className="services-empty" role="status">
           <Search size={28} />
-          <h3>Finding a little more peace of mind…</h3>
+          <h3>Finding nearby services…</h3>
         </div>
       )}
       {!pending && view === "search" && result && (
@@ -391,7 +387,7 @@ export function ServicesSearch({
             straight-line distance. Text searches use your area as a bias;
             physical places outside your radius are excluded. Service-area
             businesses may not have a distance—confirm their coverage. This is
-            not an exhaustive directory or a PetThread endorsement.
+            not an exhaustive directory or a EverPaw endorsement.
           </p>
         </>
       )}
@@ -462,7 +458,7 @@ export function ServicesSearch({
           <p>
             Choose a category and search your area to find care.
             <br />
-            Google Maps business details. A separate PetThread community
+            Google Maps business details. A separate EverPaw community
             perspective.
           </p>
         </div>
