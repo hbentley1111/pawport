@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NotificationBell } from "./notifications/bell";
 import { Brand } from "./brand";
@@ -10,6 +11,7 @@ export function AppNavigation() {
       <header className="app-global-header">
         <Brand />
         <AppNavigationLinks pathname={pathname} />
+        <Link href="/provider" className="ep-workspace-link">Provider</Link>
         <NotificationBell />
       </header>
       <AppNavigationLinks pathname={pathname} mobile />
