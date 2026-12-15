@@ -4141,3 +4141,49 @@ html:has(.owner-app) {
  .owner-app .records-table th { font-size:11px; }
  .owner-app .button { min-height:44px; font-size:13px; }
 }
+
+/* EverPaw 0.3 — modern system-inspired visual language */
+:root { --ink:#1d1d1f; --muted:#636366; --green:#087c51; --line:#e5e5ea; --paper:#f2f2f7; --serif:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; --everpaw-blue:#0066cc; }
+body { font-family:var(--serif); font-size:15px; letter-spacing:-.015em; }
+h1,h2 { font-weight:700; letter-spacing:-.045em; }
+h3 { letter-spacing:-.025em; }
+.eyebrow { font-size:11px; letter-spacing:.06em; color:#636366; }
+.brand { color:#1d1d1f; font-weight:750; letter-spacing:-.055em; }
+.brand-icon,.owner-app .app-global-header .brand-icon { background:#17171a; color:white; border-radius:12px; transform:none; }
+.app-global-header,.owner-app .app-global-header { background:rgba(250,250,252,.88); border-bottom:1px solid #dedee4; -webkit-backdrop-filter:saturate(180%) blur(24px); backdrop-filter:saturate(180%) blur(24px); }
+.owner-app { background:var(--paper); }
+.app-desktop-nav a,.app-mobile-nav a,.owner-app .app-mobile-nav a { color:#636366; }
+.app-desktop-nav a[aria-current="page"],.owner-app .app-mobile-nav a[aria-current="page"] { color:#0066cc; background:#e5efff; }
+.document-link { color:var(--everpaw-blue); font-weight:600; }
+.everpaw-pet-card,.everpaw-quick-actions a,.owner-app .companion-card,.owner-app .today-card,.owner-app .routine-card,.owner-app .quick-access-card,.owner-app .care-card,.owner-app .today-empty,.owner-app .today-week { background:#fff; border:1px solid #e8e8ed; border-radius:24px; box-shadow:0 3px 14px #00000006; color:var(--ink); }
+.everpaw-pet-main h3 { font-family:var(--serif); font-weight:700; color:var(--ink); }
+.everpaw-pet-main p,.today-page .muted { color:#636366; }
+.everpaw-pet-actions a { background:#f2f2f7; color:#0066cc; font-size:14px; }
+.everpaw-add-pet { color:#0066cc; border-color:#c7c7cc; }
+.everpaw-quick-actions a { font-size:15px; color:var(--ink); gap:14px; }
+.everpaw-quick-actions a svg { color:#0066cc; background:#e9f2ff; padding:8px; width:42px; height:42px; border-radius:13px; }
+.everpaw-quick-actions a:nth-child(2) svg { color:#c52853; background:#ffedf2; }
+.everpaw-quick-actions a:nth-child(3) svg { color:#ad5100; background:#fff1e1; }
+.everpaw-quick-actions a:nth-child(4) svg { color:#087c51; background:#e4f6ed; }
+.everpaw-quick-actions a:hover,.everpaw-pet-actions a:hover { background:#eaf2ff; }
+.owner-app .passport-card { background:linear-gradient(145deg,#24272d,#454b58); color:#fff; border:0; border-radius:24px; box-shadow:0 10px 28px #00000018; }
+.owner-app .passport-card :is(h1,h2,h3,.eyebrow,.muted) { color:inherit; }
+.owner-app .pet-tabs a[aria-current="page"] { color:#0066cc; background:#e5efff; }
+.owner-app .button:not(.secondary),.auth-form-card .button:not(.secondary) { background:#0066cc; color:white; border-color:#0066cc; border-radius:14px; }
+.owner-app .button.secondary { background:#fff; color:#0066cc; border-color:#e5e5ea; border-radius:14px; }
+.owner-app :is(a,button):focus-visible { outline-color:#0066cc; }
+.auth-form-area { background:#f2f2f7; }
+.auth-form-card { border-radius:28px; }
+.auth-form-card h2 { font-weight:700; }
+@media(max-width:767px) {
+ .owner-app { background:#f2f2f7; }
+ .owner-app .app-mobile-nav { background:rgba(250,250,252,.92); -webkit-backdrop-filter:saturate(180%) blur(24px); backdrop-filter:saturate(180%) blur(24px); border-top:1px solid #dedee4; border-radius:0; box-shadow:none; }
+ .owner-app .app-mobile-nav a[aria-current="page"] { background:transparent; color:#0066cc; }
+ .owner-app .app-mobile-nav a { font-size:11px; font-weight:500; }
+ .today-page { padding:24px 20px 36px; }
+ .today-page .care-heading h1 { font-size:34px; line-height:1.08; letter-spacing:-.05em; }
+ .everpaw-family .section-heading h2 { font-size:23px; }
+ .everpaw-pet-card { padding:16px; }
+ .everpaw-quick-actions a { min-height:112px; }
+ .owner-app .companion-content { padding:20px; }
+}
