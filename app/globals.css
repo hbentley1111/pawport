@@ -4111,3 +4111,33 @@ html:has(.owner-app) {
   .owner-app :where(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* EverPaw companion-first dashboard. */
+.everpaw-family { margin:28px 0; }
+.everpaw-family .section-heading h2 { font-size:26px; }
+.everpaw-pet-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:14px; }
+.everpaw-pet-card { min-width:0; background:#e4ecdd; border:1px solid #d2dfcc; border-radius:24px; padding:18px; }
+.everpaw-pet-main { display:flex; align-items:center; gap:16px; min-height:90px; }
+.everpaw-pet-main .companion-avatar { width:82px; height:82px; flex-shrink:0; border-radius:22px; }
+.everpaw-pet-main .companion-avatar svg { width:46px; height:46px; }
+.everpaw-pet-main > div:nth-child(2) { flex:1; min-width:0; overflow-wrap:anywhere; }
+.everpaw-pet-main h3 { font:400 28px/1.2 var(--serif); color:#244d3b; }
+.everpaw-pet-main p { margin-top:6px; color:#53685a; font-size:14px; }
+.everpaw-pet-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:16px; }
+.everpaw-pet-actions a { display:flex; justify-content:center; align-items:center; gap:7px; min-height:46px; background:#fff; border-radius:13px; color:#244d3b; font-weight:600; font-size:13px; }
+.everpaw-add-pet { display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; border:1px dashed #8da68a; border-radius:18px; color:#244d3b; font-weight:600; }
+.everpaw-pet-main:focus-visible,.everpaw-pet-actions a:focus-visible,.everpaw-add-pet:focus-visible { outline:3px solid #427653; outline-offset:3px; }
+@media(max-width:767px) {
+ .everpaw-family { margin:22px 0; }
+ .everpaw-pet-grid { grid-template-columns:minmax(0,1fr); }
+ .everpaw-pet-card { padding:16px; }
+ .owner-app .companion-card { border-radius:24px; overflow:hidden; }
+ .owner-app .companion-content { padding:20px; }
+ .owner-app .companion-content .status { font-size:12px; padding:8px 10px; }
+ .owner-app .pet-tabs { display:flex; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; }
+ .owner-app .pet-tabs a { flex-shrink:0; min-height:44px; white-space:nowrap; }
+ .owner-app .records-table-wrap { overflow-x:auto; }
+ .owner-app .records-table td { font-size:13px; }
+ .owner-app .records-table th { font-size:11px; }
+ .owner-app .button { min-height:44px; font-size:13px; }
+}
