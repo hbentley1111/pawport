@@ -47,10 +47,10 @@ export default async function HealthRecords({
   const trust: Trust[] = t.data || [];
   return (
     <AppFrame>
-      <main className="setup-page records-page">
+      <main className="setup-page records-page ep-health">
         <div className="records-container">
           <Link className="account-back" href={`/pets/${pet.id}`}>
-            <ArrowLeft size={15} /> Back to overview
+            <ArrowLeft size={15} /> Pet profile
           </Link>
           <PetNavigation petId={pet.id} active="Health Records" />
           <div className="section-heading">
@@ -64,7 +64,7 @@ export default async function HealthRecords({
             </div>
             <VaccinationButton petId={pet.id} />
           </div>
-          <div className="trust-explainer">
+          <details className="ep-trust-details"><summary>How record verification works</summary><div className="trust-explainer">
             <p>
               <strong>Owner entered</strong>Added by you.
             </p>
@@ -76,12 +76,13 @@ export default async function HealthRecords({
               <strong>Vet verified</strong>An authorized clinic member has
               confirmed the record.
             </p>
-          </div>
+          </div></details>
           <div className="health-layout">
             <section
               aria-label="Vaccination records"
               className="health-vaccinations"
             >
+              <h2 className="ep-section-title">Vaccinations <span className="count-pill">{v.data?.length ?? 0}</span></h2>
               {!v.data?.length && (
                 <div className="account-card empty-state">
                   <FileHeart size={30} />
@@ -166,7 +167,7 @@ export default async function HealthRecords({
               <span className="stat-icon green">
                 <LockKeyhole size={22} />
               </span>
-              <h2>Your private documents</h2>
+              <h2>Documents</h2>
               <p className="muted">
                 Keep veterinary documents close. Public passport links never
                 include these files.
