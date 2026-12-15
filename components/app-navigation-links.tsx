@@ -55,7 +55,7 @@ export function AppNavigationLinks({
     <nav
       className={mobile ? "app-mobile-nav" : "app-desktop-nav"}
       aria-label={
-        mobile ? "Mobile PetThread navigation" : "PetThread navigation"
+        mobile ? "Mobile EverPaw navigation" : "EverPaw navigation"
       }
     >
       {items
