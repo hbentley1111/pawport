@@ -4504,3 +4504,31 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
 .owner-app .timeline-date { color:#9aaabd; margin:16px 0 8px; font-size:13px; }
 .owner-app .journal-photo { background:#14283c; }
 @media(max-width:600px){.owner-app .timeline-card{padding:12px;gap:10px;}.owner-app .timeline-content a{display:block;width:fit-content;margin:6px 0 0;}}
+
+/* Shared dark palette: legacy surfaces, semantic states and record typography. */
+:root { --surface:#101c2b; --paper:#080f1b; --ink:#eaf2ff; --muted:#a9b9cc; --line:#304359; }
+:is(.sidebar,.topbar,.setup-card,.shared-passport,.account-card,.business-panel,.care-form,.care-empty,.care-reminder,.care-recording-note,.trust-explainer,.privacy-note,.active-passes,.review-editor,.service-notice,.opening-home,.opening-notification,.provider-invite-result,.business-teaser,.auth-story,.care-note,.preview-banner,.record-pending,.records-footer,.records-table th,.family-emblem,.services-hero-art,.services-view-tabs,.provider-summary span) { background:#101c2b; color:#eaf2ff; border-color:#304359; }
+:is(.vaccine-icon,.reminder-icon,.service-place-icon,.services-empty-icon,.member-avatar,.household-avatar,.profile-avatar,.nav-count,.count-pill,.icon-button,.business-google,.pet-portrait-heart) { background:#16364b; color:#67e8f9; border-color:#31536a; }
+:is(.status.recorded,.trust-verified,.success,.green) { background:#12352e; color:#86efac; border-color:#28634f; }
+:is(.status.due,.amber,.care-status.requested,.care-status.waitlisted,.emergency-note) { background:#392b17; color:#fcd58a; border-color:#795a28; }
+:is(.status.overdue,.error,.care-status.cancelled,.care-cancel) { background:#42232b; color:#fda4af; border-color:#854451; }
+:is(.trust-owner,.trust-document,.lilac,.business-status,.care-status,.community-rating) { background:#20374d; color:#dbeafe; border-color:#45617a; }
+.owner-app :is(.records-table,.records-table td,.vaccine-name strong,.record-dates strong,.trust-explainer strong,.shared-record strong) { color:#eaf2ff; }
+.owner-app :is(.records-table th,.vaccine-name small,.records-footer,.trust-detail > small,.record-dates span) { color:#a9b9cc; }
+.owner-app .ep-profile .records-table td[data-label]::before { color:#a9b9cc; }
+.owner-app .ep-profile .records-table tr { border-color:#304359; }
+.owner-app .records-table .vaccine-icon { background:#16364b; color:#67e8f9; }
+.owner-app .records-table .trust-badge { background:#20374d; color:#dbeafe; border-color:#45617a; }
+.owner-app .records-table .trust-verified { background:#12352e; color:#86efac; }
+.owner-app .records-table .status.recorded { background:#12352e; color:#86efac; }
+.owner-app .records-table .status.due { background:#392b17; color:#fcd58a; }
+.owner-app .records-table .status.overdue { background:#42232b; color:#fda4af; }
+.owner-app .records-table-wrap .records-footer { background:#142538; color:#b9c9db; border-color:#304359; }
+:is(.field,.business-form,.provider-selector,.claim-form) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { background:#0b1523; color:#eaf2ff; border-color:#45617a; color-scheme:dark; }
+:is(.field,.business-form,.provider-selector,.claim-form) :is(input,textarea)::placeholder { color:#9aaabd; }
+:is(.business-source,.provider-audit time,.business-profile .fine-print,.business-panel .fine-print) { color:#a9b9cc; }
+:is(.business-services li,.business-hours>div,.business-day,.business-service-edit,.provider-status>div,.provider-team>li,.provider-pending,.provider-audit li,.provider-location-options) { border-color:#304359; }
+:is(.business-logo,.service-notice,.provider-summary span,.provider-invite-result) { background:#142538; color:#dbeafe; }
+.owner-app :is(.today-pet-links a,.care-view-tabs a[aria-current],.pet-tabs a:hover,.services-top nav a[aria-current],.care-hub-links > a:hover,.quick-access-card:hover,.care-card-link:hover,.everpaw-quick-actions a:hover,.everpaw-pet-actions a:hover) { background:#16364b; color:#67e8f9; }
+.owner-app .everpaw-quick-actions a svg { background:#16364b; color:#67e8f9; }
+.owner-app :is(.record-disclosure summary,.ep-trust-details summary,.companion-open) { color:#67e8f9; }
