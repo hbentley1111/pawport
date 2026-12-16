@@ -4472,3 +4472,15 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
 .ep-profile .passport-card .passport-top > span:first-child { color:#e0f2fe; }
 .companion-avatar { position:relative; overflow:hidden; background:#14283c; color:#9bdcf6; }
 .companion-avatar img { object-fit:cover; object-position:center; }
+
+/* Dark authentication fields, including browser autofill */
+.ep-entry-form .field input, .auth-form-card .field input, .auth-form-card input:not([type=checkbox]):not([type=radio]) { background:#0b1523; color:#eaf2ff; border:1px solid #34465c; caret-color:#eaf2ff; color-scheme:dark; }
+.ep-entry-form .field input::placeholder,.auth-form-card input::placeholder { color:#9aaabd; opacity:1; }
+.ep-entry-form .field input:focus,.auth-form-card input:focus { border-color:#38bdf8; outline:2px solid #38bdf855; }
+.ep-entry-form input:-webkit-autofill,.auth-form-card input:-webkit-autofill { -webkit-box-shadow:0 0 0 1000px #0b1523 inset; -webkit-text-fill-color:#eaf2ff; caret-color:#eaf2ff; }
+.auth-form-area,.auth-form-card { background:#101c2b; color:#eaf2ff; }
+.auth-form-card .field { color:#eaf2ff; }
+@media(max-width:767px) {
+ .owner-app .app-mobile-nav { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; width:100%; box-sizing:border-box; }
+ .owner-app .app-mobile-nav a { width:100%; min-width:0; box-sizing:border-box; text-align:center; justify-content:center; align-items:center; padding-inline:0; font-size:clamp(9px,2.7vw,11px); white-space:nowrap; }
+}
