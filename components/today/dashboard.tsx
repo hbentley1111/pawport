@@ -85,7 +85,7 @@ export function TodayDashboard({
                 <ChevronRight size={20} aria-hidden="true" />
               </Link>
               <div className="everpaw-pet-actions">
-                <Link href={`/pets/${p.id}#sharing`}><QrCode size={18} aria-hidden="true" /> Passport</Link>
+                <Link href={`/pets/${p.id}#sharing`}><QrCode size={18} aria-hidden="true" /> Health ID</Link>
                 <Link href={`/pets/${p.id}/records`}><FileHeart size={18} aria-hidden="true" /> Records</Link>
               </div>
             </article>
