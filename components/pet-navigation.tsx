@@ -15,7 +15,7 @@ export function PetNavigation({
         ["Timeline", `${base}/timeline`],
         ["Care", `${base}/care`],
         ["Vaccinations", `${base}#vaccinations`],
-        ["Share Passport", `${base}#sharing`],
+        ["Share Health ID", `${base}#sharing`],
         ["Edit profile", `${base}/edit`],
       ].map(([label, href]) => (
         <Link
