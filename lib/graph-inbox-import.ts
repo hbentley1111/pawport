@@ -6,6 +6,12 @@ import { petRecipientToken, readGraphInboxPage } from "@/lib/microsoft-graph-inb
 
 export async function importGraphInboxMetadata() {
   if(process.env.EVERPAW_GRAPH_IMPORT_ENABLED!=="true") throw new Error("Import disabled");
+  if(process.env.NEXT_PUBLIC_SUPABASE_URL!=="https://pmkqdzbjvotawouzgzjl.supabase.co") throw new Error("Test database required");
+  const testAlias=process.env.EVERPAW_GRAPH_TEST_ALIAS;
+  const testSubject=process.env.EVERPAW_GRAPH_TEST_SUBJECT;
+  const testSender=process.env.EVERPAW_GRAPH_TEST_SENDER?.toLowerCase();
+  if(!testAlias || !/^[a-z0-9][a-z0-9-]{0,23}-[0-9a-f]{16}$/.test(testAlias) || !testSubject?.startsWith("EVERPAW FICTIONAL TEST ") || !testSender) throw new Error("Explicit test allowlist required");
+  if(process.env.EVERPAW_GRAPH_ATTACHMENTS_ENABLED==="true") throw new Error("Attachments disabled during metadata pilot");
   const db=inboxAdmin();
   const mailbox=process.env.MICROSOFT_RECORDS_MAILBOX;
   if(!mailbox) throw new Error("Mailbox unavailable");
@@ -16,7 +22,7 @@ export async function importGraphInboxMetadata() {
     pages++;
     for(const message of page.value){
       const token=petRecipientToken([...message.toRecipients,...message.ccRecipients,...message.bccRecipients].map(r=>r.emailAddress.address),mailbox);
-      if(!token || !message.from?.emailAddress.address){skipped++;continue;}
+      if(token!==testAlias || message.subject!==testSubject || message.from?.emailAddress.address.toLowerCase()!==testSender){skipped++;continue;}
       const alias=await db.from("pet_email_aliases").select("pet_id").eq(/^[0-9a-f-]{36}$/.test(token) && token.split("-").length===5 && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(token)?"token":"public_alias",token).maybeSingle();
       if(alias.error) throw new Error("Alias lookup failed");
       if(!alias.data){skipped++;continue;}
