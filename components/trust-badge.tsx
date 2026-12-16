@@ -1,30 +1,18 @@
-import { ShieldCheck, FileCheck2, PenLine } from "lucide-react";
+import { ShieldCheck, ShieldAlert, Clock3, ShieldX } from "lucide-react";
 import { trustLabel, type Trust } from "@/lib/records";
 import { formatDate } from "@/lib/validation";
 export function TrustBadge({ trust }: { trust: Trust }) {
-  const label = trustLabel(trust);
-  const verified = label === "Vet verified";
+  const verified = trustLabel(trust) === "Vet verified" && trust.request_status !== "revoked";
+  const pending = !verified && trust.request_status === "pending";
+  const revoked = trust.request_status === "revoked";
+  const Icon = verified ? ShieldCheck : revoked ? ShieldX : pending ? Clock3 : ShieldAlert;
+  const label = verified ? "Veterinarian verified" : revoked ? "Verification revoked" : pending ? "Pending verification" : trustLabel(trust) === "Document supported" ? "Unverified · Owner uploaded" : "Unverified · Owner entered";
   return (
     <div className="trust-detail">
-      <span
-        className={`trust-badge ${verified ? "trust-verified" : label === "Document supported" ? "trust-document" : "trust-owner"}`}
-      >
-        {verified ? (
-          <ShieldCheck size={13} />
-        ) : label === "Document supported" ? (
-          <FileCheck2 size={13} />
-        ) : (
-          <PenLine size={13} />
-        )}{" "}
-        {label}
+      <span className={`trust-badge ${verified ? "trust-verified" : "trust-document"}`} style={{background: verified ? "#103344" : "#352a1b", color: verified ? "#67e8f9" : "#fcd58a", border: "1px solid currentColor"}}>
+        <Icon size={15} aria-hidden="true" /> {label}
       </span>
-      {verified && (
-        <small>
-          Verified by {trust.verified_by}
-          <br />
-          {formatDate(trust.verified_at || null)}
-        </small>
-      )}
+      {verified ? <small>Verified by {trust.verified_by}<br />{formatDate(trust.verified_at || null)}</small> : <small>Not verified proof of vaccination</small>}
     </div>
   );
 }
