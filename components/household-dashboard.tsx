@@ -80,7 +80,7 @@ export function HouseholdDashboard({
             <h2>
               {recordsMode ? "Choose a pet" : "Your pets"} <span className="count-pill">{pets.length}</span>
             </h2>
-            <p>{recordsMode ? "Medical history and documents." : "Profiles, passports and care."}</p>
+            <p>{recordsMode ? "Medical history and documents." : "Profiles, Health IDs and care."}</p>
           </div>
           {pets.length < MAX_PETS ? (
             <Link href="/pets/new" className="button">
@@ -101,7 +101,7 @@ export function HouseholdDashboard({
                 className="companion-card"
                 key={pet.id}
                 href={`/pets/${pet.id}${recordsMode ? "/records" : ""}`}
-                aria-label={`Open ${pet.name}’s ${recordsMode ? "health records" : "passport"}`}
+                aria-label={`Open ${pet.name}’s ${recordsMode ? "health records" : "Health ID"}`}
               >
                 <div className="companion-art">
                   <PetAvatar pet={pet} />
@@ -135,7 +135,7 @@ export function HouseholdDashboard({
                     </p>
                   </div>
                   <span className="companion-open">
-                    Open {recordsMode ? "health records" : "passport"}
+                    Open {recordsMode ? "health records" : "Health ID"}
                     <ArrowUpRight size={16} />
                   </span>
                 </div>
