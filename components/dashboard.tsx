@@ -98,7 +98,7 @@ export function Dashboard({
               </Link>
               <a href="#passport" className="nav-item">
                 <PawPrint size={19} />
-                Pet passport
+                Health ID
               </a>
               <Link
                 href={demo ? "/login" : `/pets/${pet.id}/records`}
@@ -188,7 +188,7 @@ export function Dashboard({
             {demo && (
               <div className="preview-banner">
                 <span>
-                  <Sparkles size={14} /> You’re exploring a sample passport.
+                  <Sparkles size={14} /> You’re exploring a sample Health ID.
                 </span>
                 <Link href="/login">
                   Make it yours <ArrowRight size={14} />
@@ -226,7 +226,7 @@ export function Dashboard({
               <section className="passport-card" id="passport">
                 <div className="passport-top">
                   <span>
-                    <PawPrint size={15} /> PET HEALTH PASSPORT
+                    <PawPrint size={15} /> EVERPAW HEALTH ID
                   </span>
                   <span className="passport-private">
                     <LockKeyhole size={12} /> PRIVATE
@@ -312,7 +312,7 @@ export function Dashboard({
                   <span>Vaccinations recorded</span>
                   <strong>
                     {vaccinations.length}
-                    <small>in their passport</small>
+                    <small>in their Health ID</small>
                   </strong>
                 </div>
                 <Check size={17} className="stat-trailing" />
