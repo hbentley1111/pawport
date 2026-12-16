@@ -191,7 +191,7 @@ export function PetForm({ pet }: { pet?: Pet }) {
       />
       <Feedback state={state} />
       <Submit>
-        {pet ? "Save profile" : "Create EverPaw Passport"}{" "}
+        {pet ? "Save profile" : "Create EverPaw Health ID"}{" "}
         <ArrowUpRight size={17} />
       </Submit>
     </form>
@@ -227,7 +227,7 @@ function Modal({
     >
       <div className="modal-head">
         <div>
-          <p className="eyebrow">EVERPAW PASSPORT</p>
+          <p className="eyebrow">EVERPAW HEALTH ID</p>
           <h2 id={titleId}>{title}</h2>
         </div>
         <button
@@ -274,7 +274,7 @@ function DemoNotice() {
       <ShieldCheck size={28} />
       <h3>Make it yours.</h3>
       <p>
-        This is a sample passport. Create an account to save your pet’s records
+        This is a sample Health ID. Create an account to save your pet’s records
         and generate private share passes.
       </p>
       <Link href="/login" className="button">
@@ -335,7 +335,7 @@ export function ShareButton({
   return (
     <>
       <button className="button" onClick={() => setOpen(true)}>
-        Share EverPaw Passport <ArrowUpRight size={17} />
+        Share EverPaw Health ID <ArrowUpRight size={17} />
       </button>
       {open && (
         <Modal
@@ -394,7 +394,7 @@ function ShareForm({ petId }: { petId: string }) {
               </select>
             </label>
             <p className="fine-print">
-              Anyone with the link can view the passport until it expires or you
+              Anyone with the link can view the Health ID until it expires or you
               revoke it. They can keep a copy of what they view.
             </p>
             <Submit>
@@ -412,7 +412,7 @@ function ShareForm({ petId }: { petId: string }) {
               src={qr}
               width={200}
               height={200}
-              alt="QR code for this temporary passport link"
+              alt="QR code for this temporary Health ID link"
             />
           )}
           <label className="field">
