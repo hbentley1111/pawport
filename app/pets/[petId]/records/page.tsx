@@ -169,7 +169,7 @@ export default async function HealthRecords({
               </span>
               <h2>Documents</h2>
               <p className="muted">
-                Keep veterinary documents close. Public passport links never
+                Keep veterinary documents close. Shared Health ID links never
                 include these files.
               </p>
               <UploadDocument petId={pet.id} />
