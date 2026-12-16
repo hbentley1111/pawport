@@ -4493,3 +4493,14 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
 .owner-app .companion-card .status.recorded { background:#12352e; color:#86efac; border:1px solid #28634f; }
 .owner-app .household-page .count-pill { background:#20374d; color:#e0f2fe; }
 .owner-app .companion-card .companion-records { border-color:#253346; }
+
+/* Timeline dark theme and compact activity cards */
+.owner-app .timeline-card { background:#101c2b; border-color:#253346; color:#eaf2ff; padding:14px; gap:12px; margin-block:8px; }
+.owner-app .timeline-icon { background:#16364b; color:#67e8f9; border:1px solid #31536a; }
+.owner-app .timeline-icon svg { color:#67e8f9; stroke:#67e8f9; }
+.owner-app .timeline-content h3 { font-size:16px; line-height:1.35; margin:0 0 6px; }
+.owner-app .timeline-content p { margin:4px 0; color:#a9b9cc; }
+.owner-app .timeline-content a { color:#67e8f9; display:inline-block; margin-inline-start:8px; }
+.owner-app .timeline-date { color:#9aaabd; margin:16px 0 8px; font-size:13px; }
+.owner-app .journal-photo { background:#14283c; }
+@media(max-width:600px){.owner-app .timeline-card{padding:12px;gap:10px;}.owner-app .timeline-content a{display:block;width:fit-content;margin:6px 0 0;}}
