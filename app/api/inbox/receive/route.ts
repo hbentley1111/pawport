@@ -12,12 +12,16 @@ export async function POST(req:Request){
  if(!verifyEnvelope(raw,req.headers.get("x-inbox-timestamp")||"",req.headers.get("x-inbox-signature")||"",secret))return new Response("Unauthorized",{status:401});
  let parsed;try{parsed=envelope.safeParse(JSON.parse(raw));}catch{return new Response("Invalid",{status:400});}
  if(!parsed.success)return new Response("Invalid",{status:400});
- const e=parsed.data;const [token,domain]=e.recipient.toLowerCase().split("@");
- if(domain!==process.env.EVERPAW_INBOX_DOMAIN||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(token))return new Response(null,{status:202});
+ const e=parsed.data;const [local,domain,...rest]=e.recipient.toLowerCase().split("@");
+ const legacy=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+ const short=/^[a-z0-9][a-z0-9-]{0,23}-[0-9a-f]{16}$/;
+ const token=local.startsWith("records+")?local.slice(8):local;
+ const isLegacy=legacy.test(token);
+ if(rest.length||domain!==process.env.EVERPAW_INBOX_DOMAIN||(!isLegacy&&!(local.startsWith("records+")&&short.test(token))))return new Response(null,{status:202});
  const files=e.attachments.map(a=>({...a,bytes:Buffer.from(a.base64,"base64")}));
  if(files.some(a=>!a.bytes.length||a.bytes.length>4000000||a.bytes.toString("base64")!==a.base64||!(a.mime==="application/pdf"?a.bytes.subarray(0,5).toString()==="%PDF-":a.mime==="image/jpeg"?a.bytes.subarray(0,3).toString("hex")==="ffd8ff":a.bytes.subarray(0,8).toString("hex")==="89504e470d0a1a0a")))return new Response("Invalid attachment",{status:400});
  const db=inboxAdmin();
- const alias=await db.from("pet_email_aliases").select("pet_id").eq("token",token).maybeSingle();
+ const alias=await db.from("pet_email_aliases").select("pet_id").eq(isLegacy?"token":"public_alias",token).maybeSingle();
  if(alias.error)return new Response("Retry",{status:503});if(!alias.data)return new Response(null,{status:202});
  const petId=alias.data.pet_id;
  const inserted=await db.from("inbound_emails").upsert({pet_id:petId,message_key:e.messageId,sender:e.sender,subject:e.subject,body:e.body,simulated:false},{onConflict:"pet_id,message_key",ignoreDuplicates:true}).select("id").maybeSingle();
