@@ -1,0 +1,12 @@
+import {ownerSession} from "@/lib/pet-data";
+import {AppFrame} from "@/components/app-frame";
+import {revalidatePath} from "next/cache";
+export const dynamic="force-dynamic";
+function guard(){if(process.env.NEXT_PUBLIC_SUPABASE_URL!=="https://pmkqdzbjvotawouzgzjl.supabase.co")throw new Error("Disabled");}
+export default async function Market(){
+ guard();const {db}=await ownerSession();
+ const [o,c,p]=await Promise.all([db.from("market_openings").select("*").order("starts_at"),db.from("market_claims").select("*"),db.from("pets").select("id,name")]);
+ async function simulate(){ "use server";guard();const {db,user}=await ownerSession();const r=await db.from("market_openings").insert({owner_id:user.id,provider:"Demo Grooming Studio",service:"Full-service grooming",postal_code:"28027",starts_at:new Date(Date.now()+86400000).toISOString(),price_cents:8500,discount:10});if(r.error)throw new Error("Unable to create opening");revalidatePath("/openings/market");}
+ async function claim(f:FormData){ "use server";guard();const {db,user}=await ownerSession();const r=await db.from("market_claims").insert({opening_id:String(f.get("opening")),pet_id:String(f.get("pet")),user_id:user.id});if(r.error&&r.error.code!=="23505")throw new Error("Unable to claim");revalidatePath("/openings/market");}
+ return <AppFrame><main className="care-page ep-inbox"><h1>Nearby openings</h1><p>Private simulation · no real bookings or emails</p><form action={simulate}><button className="button">Simulate cancellation</button></form>{o.error||c.error||p.error?<p>Unable to load openings</p>:o.data?.map(x=><article className="account-card" key={x.id}><p className="eyebrow">SAVE {x.discount}%</p><h2>{x.service}</h2><p>{x.provider} · {x.postal_code}</p><p>{new Date(x.starts_at).toISOString()}</p><p><s>{(x.price_cents/100).toFixed(2)}</s> USD → <strong>{(Math.round(x.price_cents*(100-x.discount)/100)/100).toFixed(2)} USD</strong></p>{c.data?.some(y=>y.opening_id===x.id)?<p>Claimed · awaiting confirmation</p>:<form action={claim}><input type="hidden" name="opening" value={x.id}/><select name="pet" required><option value="">Select pet</option>{p.data?.map(y=><option key={y.id} value={y.id}>{y.name}</option>)}</select><button className="button">Claim this spot</button></form>}</article>)}</main></AppFrame>;
+}
