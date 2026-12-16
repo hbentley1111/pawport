@@ -2,6 +2,7 @@ import { inboxAdmin, envelope, verifyEnvelope } from "@/lib/inbox-processing";
 import { createHash } from "node:crypto";
 export const runtime="nodejs";
 export async function POST(req:Request){
+ if(!(process.env.NEXT_PUBLIC_SUPABASE_URL==="https://pmkqdzbjvotawouzgzjl.supabase.co")) return new Response("Disabled",{status:503});
  const secret=process.env.EVERPAW_INBOX_WEBHOOK_SECRET;
  if(process.env.EVERPAW_INBOX_INGEST!=="true"||!secret||!process.env.EVERPAW_INBOX_DOMAIN) return new Response("Disabled",{status:503});
  const reader=req.body?.getReader(); if(!reader)return new Response("Invalid",{status:400});
