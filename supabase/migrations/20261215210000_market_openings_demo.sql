@@ -1,0 +1,10 @@
+create table public.market_openings(id uuid primary key default gen_random_uuid(),owner_id uuid not null references auth.users(id),provider text not null,service text not null,postal_code text not null,starts_at timestamptz not null,price_cents integer not null check(price_cents>=0),discount integer not null check(discount between 0 and 100),created_at timestamptz default now());
+create table public.market_claims(opening_id uuid primary key references public.market_openings(id),user_id uuid not null references auth.users(id),pet_id uuid not null references public.pets(id),status text not null default 'pending' check(status in ('pending','confirmed','declined')),created_at timestamptz default now());
+alter table public.market_openings enable row level security;
+alter table public.market_claims enable row level security;
+revoke all on public.market_openings,public.market_claims from public,anon,authenticated;
+grant select,insert on public.market_openings,public.market_claims to authenticated;
+create policy market_read on public.market_openings for select to authenticated using(owner_id=auth.uid());
+create policy market_demo_insert on public.market_openings for insert to authenticated with check(owner_id=auth.uid() and starts_at>now());
+create policy market_claim_read on public.market_claims for select to authenticated using(user_id=auth.uid());
+create policy market_claim_insert on public.market_claims for insert to authenticated with check(user_id=auth.uid() and status='pending' and exists(select 1 from public.market_openings o where o.id=opening_id and o.starts_at>now()) and exists(select 1 from public.pets p join public.households h on h.id=p.household_id where p.id=pet_id and h.owner_id=auth.uid()));
