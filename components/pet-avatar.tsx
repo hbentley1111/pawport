@@ -10,7 +10,7 @@ const stock: Record<string,string> = {
 export function PetAvatar({pet}:{pet:Pick<Pet,"id"|"name"|"species"|"photo_id">}) {
  const [failed,setFailed]=useState<string|null>(null);
  const [stockFailed,setStockFailed]=useState<string|null>(null);
- const placeholder=stock[pet.species.toLowerCase()];
+ const placeholder=pet.species.toLowerCase()==="dog" && pet.name.trim().toLowerCase()==="bella" ? "https://images.unsplash.com/photo-1517849845537-4d257902454a?w=480&h=480&fit=crop&crop=faces&auto=format&q=85" : stock[pet.species.toLowerCase()];
  const actual=pet.photo_id && failed!==pet.photo_id;
  return <div className={`companion-avatar avatar-${pet.species.toLowerCase()}`}>
  {actual ? <Image unoptimized fill sizes="240px" src={`/pets/${pet.id}/photo?v=${pet.photo_id}`} alt={`${pet.name}’s profile photo`} onError={()=>setFailed(pet.photo_id!)}/>
