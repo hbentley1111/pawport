@@ -1,4 +1,5 @@
 import "server-only";
+import { quarantineGraphAttachments } from "@/lib/graph-inbox-quarantine";
 import { createHash } from "node:crypto";
 import { inboxAdmin } from "@/lib/inbox-processing";
 import { petRecipientToken, readGraphInboxPage } from "@/lib/microsoft-graph-inbox";
@@ -9,7 +10,7 @@ export async function importGraphInboxMetadata() {
   const mailbox=process.env.MICROSOFT_RECORDS_MAILBOX;
   if(!mailbox) throw new Error("Mailbox unavailable");
   let next:string|undefined;
-  let imported=0, skipped=0, pages=0;
+  let imported=0, skipped=0, pages=0, quarantined=0, attachmentFailures=0;
   do {
     const page=await readGraphInboxPage(next);
     pages++;
@@ -30,8 +31,18 @@ export async function importGraphInboxMetadata() {
       },{onConflict:"pet_id,message_key",ignoreDuplicates:true}).select("id").maybeSingle();
       if(result.error) throw new Error("Inbox import failed");
       if(result.data) imported++; else skipped++;
+      if(message.hasAttachments && process.env.EVERPAW_GRAPH_ATTACHMENTS_ENABLED==="true"){
+        const existing=result.data ? result : await db.from("inbound_emails").select("id").eq("pet_id",alias.data.pet_id).eq("message_key",key).eq("simulated",false).single();
+        if(existing.error || !existing.data) throw new Error("Imported message unavailable");
+        try {
+          const files=await quarantineGraphAttachments(message.id,alias.data.pet_id,existing.data.id);
+          quarantined+=files.stored;
+          const updated=await db.from("inbound_emails").update({body:"Attachments in private quarantine: "+files.stored+". Skipped: "+files.skipped+". No veterinary verification performed."}).eq("id",existing.data.id);
+          if(updated.error) throw new Error("Status update failed");
+        } catch { attachmentFailures++; }
+      }
     }
     next=page["@odata.nextLink"];
   } while(next && pages<4);
-  return {imported,skipped,pages,moreAvailable:!!next};
+  return {imported,skipped,pages,quarantined,attachmentFailures,moreAvailable:!!next};
 }
