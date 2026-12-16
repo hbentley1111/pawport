@@ -1,34 +1,20 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import { Cat, Dog, PawPrint } from "lucide-react";
+import { PawPrint } from "lucide-react";
 import type { Pet } from "@/lib/types";
-export function PetAvatar({
-  pet,
-}: {
-  pet: Pick<Pet, "id" | "name" | "species" | "photo_id">;
-}) {
-  const [failed, setFailed] = useState<string | null>(null);
-  const Icon =
-    pet.species === "Cat" ? Cat : pet.species === "Dog" ? Dog : PawPrint;
-  return (
-    <div className={`companion-avatar avatar-${pet.species.toLowerCase()}`}>
-      {pet.photo_id && failed !== pet.photo_id ? (
-        <Image
-          unoptimized
-          fill
-          sizes="240px"
-          src={`/pets/${pet.id}/photo?v=${pet.photo_id}`}
-          alt={`${pet.name}’s profile photo`}
-          onError={() => setFailed(pet.photo_id!)}
-        />
-      ) : (
-        <Icon
-          size={60}
-          strokeWidth={1.25}
-          aria-label={`${pet.species} avatar`}
-        />
-      )}
-    </div>
-  );
+const stock: Record<string,string> = {
+ dog:"https://images.unsplash.com/photo-1552053831-71594a27632d?w=480&h=480&fit=crop&crop=faces&auto=format&q=85",
+ cat:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=480&h=480&fit=crop&crop=faces&auto=format&q=85"
+};
+export function PetAvatar({pet}:{pet:Pick<Pet,"id"|"name"|"species"|"photo_id">}) {
+ const [failed,setFailed]=useState<string|null>(null);
+ const [stockFailed,setStockFailed]=useState<string|null>(null);
+ const placeholder=stock[pet.species.toLowerCase()];
+ const actual=pet.photo_id && failed!==pet.photo_id;
+ return <div className={`companion-avatar avatar-${pet.species.toLowerCase()}`}>
+ {actual ? <Image unoptimized fill sizes="240px" src={`/pets/${pet.id}/photo?v=${pet.photo_id}`} alt={`${pet.name}’s profile photo`} onError={()=>setFailed(pet.photo_id!)}/>
+ : placeholder && stockFailed!==placeholder ? <Image unoptimized fill sizes="240px" src={placeholder} referrerPolicy="no-referrer" alt={`Illustrative ${pet.species.toLowerCase()} photo, not the actual pet`} onError={()=>setStockFailed(placeholder)}/>
+ : <PawPrint size={36} strokeWidth={1.5} aria-label="Pet photo unavailable"/>}
+ </div>;
 }
