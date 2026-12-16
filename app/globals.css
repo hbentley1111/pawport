@@ -4466,3 +4466,9 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
  .ep-entry-copy h1 { font-size:44px; }
  .ep-entry-panel { padding:24px; }
 }
+
+/* Passport contrast and photographic avatars */
+.ep-profile .passport-card .passport-top .passport-private { background:rgba(5,20,48,.55); color:#fff; border:1px solid rgba(255,255,255,.4); box-shadow:none; padding:6px 10px; border-radius:8px; }
+.ep-profile .passport-card .passport-top > span:first-child { color:#e0f2fe; }
+.companion-avatar { position:relative; overflow:hidden; background:#14283c; color:#9bdcf6; }
+.companion-avatar img { object-fit:cover; object-position:center; }
