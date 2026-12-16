@@ -12,7 +12,7 @@ export function petRecipientToken(recipients: string[], mailbox: string): string
     const [name,host,...rest]=recipient.toLowerCase().split("@");
     if(rest.length || host!==domain || !name.startsWith(local+"+")) continue;
     const token=name.slice(local.length+1);
-    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(token)) return null;
+    if(!/^[a-z0-9][a-z0-9-]{0,23}-[0-9a-f]{16}$/.test(token) && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(token)) return null;
     tokens.add(token);
   }
   return tokens.size===1 ? [...tokens][0] : null;
