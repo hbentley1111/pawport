@@ -4484,3 +4484,12 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
  .owner-app .app-mobile-nav { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; width:100%; box-sizing:border-box; }
  .owner-app .app-mobile-nav a { width:100%; min-width:0; box-sizing:border-box; text-align:center; justify-content:center; align-items:center; padding-inline:0; font-size:clamp(9px,2.7vw,11px); white-space:nowrap; }
 }
+
+/* Dark companion cards: override legacy light species artwork and badges. */
+.owner-app .companion-card .companion-art { background:linear-gradient(145deg,#172d43,#101c2b); color:#eaf2ff; }
+.owner-app .companion-card .companion-species { background:#20374d; color:#e0f2fe; border:1px solid #45617a; }
+.owner-app .companion-card .companion-avatar { border-color:#45617a; }
+.owner-app .companion-card .status.due { background:#392b17; color:#fcd58a; border:1px solid #795a28; }
+.owner-app .companion-card .status.recorded { background:#12352e; color:#86efac; border:1px solid #28634f; }
+.owner-app .household-page .count-pill { background:#20374d; color:#e0f2fe; }
+.owner-app .companion-card .companion-records { border-color:#253346; }
