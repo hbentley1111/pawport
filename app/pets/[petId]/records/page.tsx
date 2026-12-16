@@ -62,7 +62,7 @@ export default async function HealthRecords({
                 every record.
               </p>
             </div>
-            <div><Link className="button secondary" href={`/pets/${pet.id}/inbox`}>Smart Inbox</Link><VaccinationButton petId={pet.id} /></div>
+            <div>{process.env.NEXT_PUBLIC_SUPABASE_URL==="https://pmkqdzbjvotawouzgzjl.supabase.co" && <Link className="button secondary" href={`/pets/${pet.id}/inbox`}>Smart Inbox</Link>}<VaccinationButton petId={pet.id} /></div>
           </div>
           <details className="ep-trust-details"><summary>How record verification works</summary><div className="trust-explainer">
             <p>
