@@ -233,7 +233,7 @@ export function Dashboard({
                   </span>
                 </div>
                 <div className="pet-identity">
-                  <PetAvatar pet={pet} />
+                  <PetAvatar pet={pet} editable />
                   <div>
                     <span className="pet-label">
                       
