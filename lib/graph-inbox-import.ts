@@ -15,7 +15,7 @@ export async function importGraphInboxMetadata() {
     const page=await readGraphInboxPage(next);
     pages++;
     for(const message of page.value){
-      const token=petRecipientToken(message.toRecipients.map(r=>r.emailAddress.address),mailbox);
+      const token=petRecipientToken([...message.toRecipients,...message.ccRecipients,...message.bccRecipients].map(r=>r.emailAddress.address),mailbox);
       if(!token || !message.from?.emailAddress.address){skipped++;continue;}
       const alias=await db.from("pet_email_aliases").select("pet_id").eq("token",token).maybeSingle();
       if(alias.error) throw new Error("Alias lookup failed");
