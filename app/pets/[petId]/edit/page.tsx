@@ -27,11 +27,11 @@ export default async function EditPet({
               <h2>Pet details</h2>
               <PetForm pet={pet} />
             </section>
-            <section className="account-card profile-photo-card">
+            <section className="account-card profile-photo-card" id="pet-photo">
               <PetAvatar pet={pet} />
               <h2>Their best face.</h2>
               <p className="muted">
-                A familiar face for their private passport.
+                A familiar face for their private Health ID.
               </p>
               <PhotoForm petId={pet.id} />
             </section>
