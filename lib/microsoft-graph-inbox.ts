@@ -2,7 +2,7 @@ import "server-only";
 import { z } from "zod";
 
 const address = z.object({emailAddress:z.object({address:z.string()})});
-const message = z.object({id:z.string(),subject:z.string().nullable().optional(),receivedDateTime:z.string(),from:address.optional(),toRecipients:z.array(address),hasAttachments:z.boolean()});
+const message = z.object({id:z.string(),subject:z.string().nullable().optional(),receivedDateTime:z.string(),from:address.optional(),toRecipients:z.array(address),ccRecipients:z.array(address).default([]),bccRecipients:z.array(address).default([]),hasAttachments:z.boolean()});
 const page = z.object({value:z.array(message),"@odata.nextLink":z.string().optional()});
 
 export function petRecipientToken(recipients: string[], mailbox: string): string | null {
@@ -12,7 +12,8 @@ export function petRecipientToken(recipients: string[], mailbox: string): string
     const [name,host,...rest]=recipient.toLowerCase().split("@");
     if(rest.length || host!==domain || !name.startsWith(local+"+")) continue;
     const token=name.slice(local.length+1);
-    if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(token)) tokens.add(token);
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(token)) return null;
+    tokens.add(token);
   }
   return tokens.size===1 ? [...tokens][0] : null;
 }
@@ -27,7 +28,7 @@ export async function readGraphInboxPage(nextLink?: string) {
   const base="https://graph.microsoft.com/v1.0/users/"+encodeURIComponent(mailbox)+"/mailFolders/inbox/messages";
   const url=new URL(nextLink || base);
   if(url.origin!=="https://graph.microsoft.com" || decodeURIComponent(url.pathname)!==decodeURIComponent(new URL(base).pathname) || url.username || url.password) throw new Error("Invalid Graph continuation");
-  if(!nextLink){url.searchParams.set("$top","25");url.searchParams.set("$select","id,subject,receivedDateTime,from,toRecipients,hasAttachments");}
+  if(!nextLink){url.searchParams.set("$top","25");url.searchParams.set("$select","id,subject,receivedDateTime,from,toRecipients,ccRecipients,bccRecipients,hasAttachments");}
   const token=await graphAccessToken();
   const response=await fetch(url,{headers:{Authorization:"Bearer "+token,Prefer:'IdType="ImmutableId"'},cache:"no-store",redirect:"error",signal:AbortSignal.timeout(15000)});
   if(!response.ok) throw new Error("Graph mailbox request failed: "+response.status);
