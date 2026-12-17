@@ -1,4 +1,5 @@
 "use server";
+import {previewMailConfig,reviewAfterClaim} from "@/lib/booking-test-mail";
 import {radii,services,searchAreas,miles} from "@/lib/opening-search";
 import {revalidatePath} from "next/cache";
 import {notFound,redirect} from "next/navigation";
@@ -30,6 +31,16 @@ export async function changeBooking(form:FormData){
  }
  const result=await db.rpc("linked_demo_change",args);
  const outcome=!result.error&&["published","busy","held","confirmed","declined","read","cancelled"].includes(result.data)?result.data:"unavailable";
+ if(action==="claim"&&outcome==="held"){
+  const mail=await reviewAfterClaim(previewMailConfig(),process.env.EVERPAW_BOOKING_AUTO_TEST,id,String(args.p_pet),async()=>{
+   const areas=await db.rpc("linked_watch",{p_action:"areas"});
+   if(areas.error||!Array.isArray(areas.data))throw new Error("Areas unavailable");
+   const rows=await db.rpc("linked_demo_list",{p_view:"owner",p_zip:areas.data.join(",")});
+   if(rows.error)throw new Error("Booking lookup unavailable");
+   return rows.data??[];
+  },fetch);
+  if(mail!=="disabled"&&mail!=="accepted")console.warn("Demo booking review unavailable",mail);
+ }
  for(const path of [providerPath,ownerPath,"/notifications","/appointments"])revalidatePath(path);
  if(action==="read"&&outcome==="read")return;
  redirect(destination+(action==="claim"?"&":"?")+"notice="+outcome);

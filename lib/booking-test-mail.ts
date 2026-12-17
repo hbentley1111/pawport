@@ -30,3 +30,17 @@ export async function sendTestReview(c:Config,o:Offer,send:typeof fetch,now:numb
   return typeof accepted?.id==="string"&&accepted.id.length>0?"accepted":"mailFailed";
  }catch{return "mailFailed";}
 }
+
+export function previewMailConfig(){
+ return {host:process.env.VERCEL_BRANCH_URL||process.env.VERCEL_URL,preview:process.env.VERCEL_ENV,branch:process.env.VERCEL_GIT_COMMIT_REF,database:process.env.NEXT_PUBLIC_SUPABASE_URL,
+  recipient:process.env.EVERPAW_BOOKING_TEST_TO,sender:process.env.EVERPAW_BOOKING_TEST_FROM,key:process.env.EVERPAW_BOOKING_RESEND_KEY};
+}
+
+export async function reviewAfterClaim(config:Config,enabled:string|undefined,id:string,pet:string,lookup:()=>Promise<Offer[]>,send:typeof fetch){
+ if(enabled!=="enabled"||!mailReady(config))return "disabled";
+ try{
+  const offer=(await lookup()).find(o=>o.id===id&&o.pet===pet&&o.state==="pending");
+  if(!offer)return "unavailable";
+  return await sendTestReview(config,offer,send,Date.now());
+ }catch{return "mailFailed";}
+}

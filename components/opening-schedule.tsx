@@ -1,3 +1,4 @@
+import {CancellationImport} from "./cancellation-import";
 import Link from "next/link";
 import {slotLabel,providerPath,type Site,type Offer} from "@/lib/linked-demo";
 import {BookingNotice,ProviderReview,OfferDetails} from "@/components/linked-booking";
@@ -10,6 +11,7 @@ export function OpeningSchedule({sites,offers,failed,times,request,notice}:{site
  <BookingNotice code={notice}/>
  {failed?<p role="alert">Couldn’t load your schedule.</p>:!sites.length?<p>This account has no enrolled scheduling location.</p>:<>
  
+ {!request&&<CancellationImport sites={sites} times={times}/>}
  {!request&&<section className="op-panel"><h2>Fill a cancellation</h2>
  <form action={changeBooking} className="op-publish">
  <input type="hidden" name="action" value="publish"/>
