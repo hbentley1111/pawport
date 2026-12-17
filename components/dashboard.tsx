@@ -354,8 +354,9 @@ export function Dashboard({
               <section className="ep-profile-care" aria-label="Ongoing care">
                 <h2>Care & wellbeing</h2>
                 <PetPreventiveCard petId={pet.id} petName={pet.name} />
-                <section className="routine-card">
+                <section className="routine-summary ep-coverage">
                   <h2>Insurance &amp; coverage</h2>
+                  <div className="routine-card">
                   {coveragePlans === null ? (
                     <p>Coverage summary unavailable.</p>
                   ) : coveragePlans.length ? (
@@ -367,20 +368,21 @@ export function Dashboard({
                   ) : (
                     <>
                       <p>No coverage information added.</p>
-                      <Link href={`/pets/${pet.id}/insurance/new`}>
+                      <Link className="document-link" href={`/pets/${pet.id}/insurance/new`}>
                         Add insurance or wellness plan
                       </Link>
                     </>
                   )}
-                  <Link href={`/pets/${pet.id}/insurance`}>View coverage</Link>
+                  <Link className="document-link" href={`/pets/${pet.id}/insurance`}>View coverage</Link>
+                  </div>
                 </section>
+                <div className="ep-care-stack">
                 <CareComingUp
                   plans={carePlans}
                   pets={[pet]}
                   petId={pet.id}
                   now={new Date().getTime()}
                 />
-                <RecentActivity events={recentActivity} petId={pet.id} />
                 <OpeningsSummary watches={openings} petId={pet.id} />
                 <UpcomingCare
                   appointments={appointments}
@@ -388,6 +390,8 @@ export function Dashboard({
                   petId={pet.id}
                   now={new Date().getTime()}
                 />
+                </div>
+                <RecentActivity events={recentActivity} petId={pet.id} />
               </section>
             )}
             {!demo && (

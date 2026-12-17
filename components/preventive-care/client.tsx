@@ -37,7 +37,7 @@ export function PreventiveLoader({ petId }: { petId?: string }) {
   if (error) return <p role="status">{error}</p>;
   if (!data) return <p role="status">Loading preventive care…</p>;
   return Array.isArray(data) ? (
-    <section className="routine-summary">
+    <section className="routine-summary ep-preventive">
       <h2>Preventive care</h2>
       {data.map((s) => (
         <PreventiveSummaryCard key={s.petId} summary={s} />

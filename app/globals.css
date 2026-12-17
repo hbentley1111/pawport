@@ -4662,3 +4662,39 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
   .provider-actions {gap:10px}
   .provider-actions .button.secondary {width:100%;justify-content:center}
 }
+
+/* Pet profile: pair the summaries, then keep routine care alongside activity. */
+.ep-profile .ep-profile-care {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px 16px;
+  align-items:start;
+}
+.ep-profile-care > .routine-summary,
+.ep-profile-care .ep-care-stack > * {margin:0;min-width:0}
+.ep-profile-care > .ep-preventive,
+.ep-profile-care > .ep-coverage {
+  display:flex;flex-direction:column;align-self:stretch;gap:12px;
+}
+.ep-profile-care > .routine-summary > .routine-card {
+  flex:1;display:flex;flex-direction:column;align-items:stretch;
+  padding:18px;gap:8px;
+}
+.ep-profile-care > .routine-summary > .routine-card > :is(p,h3){margin:0}
+.ep-profile-care > .routine-summary > .routine-card > .document-link,
+.ep-profile-care .ep-care-stack .muted > a {
+  display:flex;align-items:center;min-height:44px;align-self:flex-start;
+  color:#78e7ff;font-size:15px;line-height:1.35;text-decoration:underline;text-underline-offset:3px;
+}
+.ep-profile-care > .routine-summary > article.routine-card > .document-link{margin-top:auto}
+.ep-profile-care .ep-care-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.ep-profile-care .ep-care-stack .routine-grid{grid-template-columns:minmax(0,1fr)}
+.ep-profile-care .section-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px;min-height:44px}
+.ep-profile-care .section-heading .eyebrow{display:none}
+.ep-profile .ep-profile-care .section-heading h2,.ep-profile .ep-profile-care .routine-summary > h2{
+ margin:0;font-family:inherit;font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.025em
+}
+.ep-profile-care .section-heading .document-link{display:inline-flex;align-items:center;min-height:44px}
+.ep-profile .ep-profile-care > h2{margin:0}
+@media(max-width:700px){
+ .ep-profile .ep-profile-care{grid-template-columns:minmax(0,1fr);gap:16px}
+}
