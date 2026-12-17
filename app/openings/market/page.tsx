@@ -22,9 +22,19 @@ const notices=new Map([
 const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
 const date=new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"America/New_York"});
 
+async function loadMarket(){
+ const {db}=await ownerSession();
+ const now=Date.now();
+ const [o,c,p]=await Promise.all([
+  db.from("market_openings").select("*").gt("starts_at",new Date(now).toISOString()).order("starts_at").limit(50),
+  db.from("market_claims").select("opening_id,pet_id,status,created_at,attempt_id").order("created_at",{ascending:false}),
+  db.from("pets").select("id,name").order("name")
+ ]);
+ return {o,c,p,now};
+}
+
 export default async function Market({searchParams}:{searchParams:Promise<{notice?:string}>}){
  guard();
- const {db}=await ownerSession();
  const notice=notices.get((await searchParams).notice??"");
  const [o,c,p]=await Promise.all([
   db.from("market_openings").select("*").gt("starts_at",new Date().toISOString()).order("starts_at").limit(50),
@@ -55,7 +65,6 @@ export default async function Market({searchParams}:{searchParams:Promise<{notic
   if(!result.error&&["confirmed","held"].includes(result.data))redirect(path);
   redirect(path+"?notice="+(!result.error&&notices.has(result.data)?result.data:"unavailable"));
  }
- const now=Date.now();
  const cards=(o.data??[]).map(slot=>{
   const claim=c.data?.find(row=>row.opening_id===slot.id);
   return {slot,claim,...holdState(Date.parse(slot.starts_at),now,claim)};
