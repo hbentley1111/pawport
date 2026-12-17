@@ -21,6 +21,7 @@ export default async function Dashboard() {
   );
   return (
     <ServicesShell>
+      {process.env.NEXT_PUBLIC_SUPABASE_URL==="https://pmkqdzbjvotawouzgzjl.supabase.co"&&<Link className="button" href="/provider/openings">Smart Openings · Manage cancellations</Link>}
       {organizations ? (
         <ProviderDashboard
           organizations={organizations}

@@ -39,3 +39,9 @@
 - Local Node suite 22 passed. The development rollback suite for private_market_holds passed again, including foreign and anonymous denial, duplicate response, expiration and stale attempt rejection.
 - To exercise as a demo owner, open /openings/market, simulate a cancellation, select a pet, claim, expand Preview provider email, then choose Review appointment. Leave without responding to preserve a hold. Confirm once or decline to reopen. Old links should show unavailable.
 - Still outstanding: authenticated UI walkthrough, separate verified provider recipient, controlled message delivery, provider authorization and notification integration. Never use the private demo link as real provider access.
+
+## Linked provider and owner rehearsal
+- Baseline 622353c READY, 418 passed, 4 skipped. Development-only migration 20261217030804 creates private sites, slots and requests. scripts/enroll-cuts-demo.sql enrolls the existing Cuts demo organization in fictional ZIP 28027. Enrollment is explicit and separate from business or clinical verification.
+- scripts/test-linked-bookings.sql passed in rolled-back transactions before and after migration using two distinct development account identities. Covered publish, ZIP scope, pet ownership, duplicate claim, owner self-confirmation denial, stranger denial, decline, re-claim, stale attempt, confirmation, replay denial, owner calendar and unread state. No generated appointment retained.
+- Provider dashboard → Smart Openings → publish. Separate owner → Openings → Nearby appointments → 28027 → claim. Provider → review and decide. Owner → Notifications and Care calendar. Separate practice schedule, no medical or live calendar write. Existing single-user practice remains.
+- Exact ZIP only, account-scoped review links and unsent previews. No delivery recipient has been approved for booking emails. Multi-session races, authenticated browser rendering, live email delivery, and real booking remain unverified.

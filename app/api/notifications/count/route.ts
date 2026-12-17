@@ -1,3 +1,4 @@
+import {linkedDemo,type Offer} from "@/lib/linked-demo";
 import { NextResponse } from "next/server";
 import { createClient, configured } from "@/lib/supabase/server";
 import { demoNotifications } from "@/lib/notifications/data";
@@ -15,10 +16,15 @@ export async function GET() {
   const r = await db.rpc("my_notification_count", {
     p_demo: demoNotifications(),
   });
+  let extra=0;
+  if(linkedDemo){
+    const updates=await db.rpc("linked_demo_list",{p_view:"updates"});
+    extra=((updates.data??[]) as Offer[]).filter(row=>!row.seen).length;
+  }
   return NextResponse.json(
     r.error
       ? { error: "Notifications unavailable." }
-      : { count: Number(r.data) },
+      : { count: Number(r.data)+extra },
     { status: r.error ? 503 : 200, headers },
   );
 }

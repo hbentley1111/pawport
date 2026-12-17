@@ -1,3 +1,4 @@
+import {BookingUpdates} from "@/components/linked-booking";
 import Link from "next/link";
 import { z } from "zod";
 import { Plus, CalendarDays, FileHeart } from "lucide-react";
@@ -75,6 +76,7 @@ export default async function Appointments({
             <Plus size={17} /> Add appointment
           </Link>
         </header>
+        {view==="upcoming"&&!type.success&&page===0&&<BookingUpdates calendar pet={pet}/>} 
         <div className="care-page-links">
           <Link className="document-link" href="/openings">
             Openings

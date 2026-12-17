@@ -1,4 +1,5 @@
 "use server";
+import {linkedDemo,type Offer} from "@/lib/linked-demo";
 import { z } from "zod";
 import { ownerSession } from "@/lib/pet-data";
 import { revalidatePath } from "next/cache";
@@ -22,6 +23,15 @@ export async function notificationAction(
           p_dismiss: action.data === "dismiss",
         });
   if (r.error) return { error: "Could not update notifications." };
+  if(linkedDemo&&action.data==="all"){
+    const updates=await db.rpc("linked_demo_list",{p_view:"updates"});
+    if(updates.error)return {error:"Booking updates unavailable."};
+    for(const row of (updates.data??[]) as Offer[]){
+      if(row.seen||!row.request)continue;
+      const changed=await db.rpc("linked_demo_change",{p_action:"read",p_id:row.request});
+      if(changed.error)return {error:"Could not update booking notifications."};
+    }
+  }
   revalidatePath("/notifications");
   revalidatePath("/");
   return { success: "Saved." };

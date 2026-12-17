@@ -25,7 +25,7 @@ export default async function Openings() {
           ← Care calendar
         </Link>
         <p className="eyebrow">A LITTLE FLEXIBILITY FOR THEIR CARE</p>
-        <h1>Openings.</h1>{process.env.NEXT_PUBLIC_SUPABASE_URL==="https://pmkqdzbjvotawouzgzjl.supabase.co" && <Link className="button" href="/openings/market">Nearby openings demo</Link>}
+        <h1>Openings.</h1>{process.env.NEXT_PUBLIC_SUPABASE_URL==="https://pmkqdzbjvotawouzgzjl.supabase.co" && <><Link className="button" href="/openings/nearby">Nearby appointments</Link><Link className="button secondary" href="/openings/market">Solo practice</Link></>}
         <p className="muted">
           Watch for an earlier appointment, without changing the one you have.
         </p>

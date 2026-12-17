@@ -1,3 +1,4 @@
+import {BookingUpdates} from "@/components/linked-booking";
 import Link from "next/link";
 import { z } from "zod";
 import { AppFrame } from "@/components/app-frame";
@@ -40,6 +41,7 @@ export default async function Notifications({
           </div>
           <NotificationAction action="all">Mark all read</NotificationAction>
         </header>
+        {!cursor&&<BookingUpdates unread={unread}/>} 
         <nav className="care-view-tabs" aria-label="Notification filter">
           <Link
             href="/notifications"
