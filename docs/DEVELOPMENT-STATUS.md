@@ -1,0 +1,6 @@
+# EverPaw development verification
+
+Baseline 1ef96d6 • Vercel preview READY. Two preceding builds canceled. Preview compilation alone does not establish functional readiness.
+Development migration history ends at 20261217012602. One isolated Luna approval and one quarantined 27,543-byte object found. The original saved fictional PDF's indexed text agrees with both vaccination rows. Stored digest agrees with expected metadata only. No byte-level verification or application PDF extraction established.
+Local git and registry access unavailable. Run repository tests, TypeScript and lint on mobile branch preview builds.
+Pending: migration reconciliation, scanner, real-file processing, clinical imports, access and browser testing. No release clearance.

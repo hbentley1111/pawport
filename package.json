@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prebuild": "node -e \"if(process.env.VERCEL_GIT_COMMIT_REF==='everpaw-mobile')require('node:child_process').execSync('npm test && npm run typecheck && npm run lint',{stdio:'inherit'})\""
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",
