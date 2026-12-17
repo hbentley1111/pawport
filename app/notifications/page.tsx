@@ -31,6 +31,7 @@ export default async function Notifications({
   } catch {
     bad = true;
   }
+  const meds=linkedDemo&&!cursor?await db.rpc("medication_tracker",{op:"count"}):null;
   const requests=linkedDemo&&!cursor?await db.rpc("demo_visit_log",{p_action:"inbox"}):null;
   const promos=linkedDemo&&!cursor?await promoFeed(db):[];
   const page = bad ? null : await notifications(db, unread, cursor);
@@ -48,6 +49,7 @@ export default async function Notifications({
           <NotificationAction action="all">Mark all read</NotificationAction>
         </header>
         {linkedDemo&&!cursor&&<><Link className="document-link" href="/deals">Deals Near You · Promotional preferences</Link><PromoAlerts offers={promos.filter(o=>!unread||o.unread)}/></>}
+        {meds?.data?.count>0&&<Link className="routine-card" href="/care/medications">Medication reminders · {meds?.data.count} unlogged. Review doses →</Link>}
         <VisitInbox rows={(requests?.data??[]) as Visit[]} unread={unread}/>
         {!cursor&&<BookingUpdates unread={unread}/>} 
         <nav className="care-view-tabs" aria-label="Notification filter">
@@ -73,7 +75,7 @@ export default async function Notifications({
           </p>
         ) : page.notifications.length ? (
           <NotificationList items={page.notifications} />
-        ) : (
+        ) : meds?.data?.count>0 ? null : (
           <p className="muted">
             {unread ? "No unread notifications." : "No notifications yet."}
           </p>

@@ -1,3 +1,4 @@
+import {linkedDemo} from "@/lib/linked-demo";
 import { PreventiveLoader } from "@/components/preventive-care/client";
 import Link from "next/link";
 import { AppFrame } from "@/components/app-frame";
@@ -36,6 +37,7 @@ export default async function Care() {
             Add care routine
           </Link>
         </header>
+        {linkedDemo&&<Link href="/care/medications" className="routine-card" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,marginBottom:16}}><span><strong>Medications</strong><br/>Set daily times and track given or skipped doses.</span><span aria-hidden="true">→</span></Link>}
         <CareHubLinks
           appointments={count.error ? null : count.count}
           watches={

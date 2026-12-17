@@ -1,3 +1,4 @@
+import {MedicationPanel} from "@/components/medication-panel";
 import {RecordColumns} from "@/components/record-columns";
 import {demoReport} from "@/lib/demo-channel-data";
 import {campaignTimes} from "@/lib/promo-times";
@@ -23,6 +24,7 @@ export default async function LayoutCheck({searchParams}:{searchParams:Promise<{
  request:null,pet:null,seen:null,expires:null,cents:[8500,11000,7200][i],discount:[10,15,0][i]
  }));
  const {view}=await searchParams;
+ if(view==="medications")return <AppFrame><div inert><MedicationPanel pets={[{id:"sample",name:"Luna"}]} plans={[]}/></div></AppFrame>;
  if(view==="documents")return <AppFrame><main className="setup-page records-page ep-health"><div className="records-container" inert>
  <details className="ep-trust-details"><summary>How record verification works</summary></details>
  <RecordColumns petId="fictional" count={3} documents={null}>{["FVRCP","Rabies","FeLV"].map(v=>

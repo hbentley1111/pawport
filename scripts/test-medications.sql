@@ -1,0 +1,30 @@
+begin;
+do $$
+declare actor uuid;pet_id uuid;s uuid;d uuid;payload jsonb;
+begin
+ select h.owner_id,p.id into strict actor,pet_id from public.pets p join public.households h on h.id=p.household_id where p.id='64297876-f0c5-4f72-98fd-f58f8b7b960d';
+ perform set_config('request.jwt.claim.sub',actor::text,true);
+ set local role authenticated;
+ payload=jsonb_build_object('id',pet_id,'medicine','Fictional rollback test','times',jsonb_build_array('08:00','20:00'),'first',current_date+1,'last',current_date+3,'zone','America/New_York');
+ s:=(public.medication_tracker('add',payload)#>>'{}')::uuid;
+ if s is null or public.medication_tracker('add',payload) is not null then raise exception 'Duplicate'; end if;
+ if jsonb_array_length(public.medication_tracker('calendar',jsonb_build_object('id',s))->0->'doses')<>6 then raise exception 'Times';end if;
+ reset role;
+ select id into d from everpaw_rehearsal.med_dose where schedule=s order by due limit 1;
+ set local role authenticated;
+ if public.medication_tracker('given',jsonb_build_object('id',d)) is distinct from 'false'::jsonb then raise exception 'Early';end if;
+ reset role;
+ update everpaw_rehearsal.med_dose set due=now()-interval '1 minute' where id=d;
+ set local role authenticated;
+ perform set_config('request.jwt.claim.sub',gen_random_uuid()::text,true);
+ if public.medication_tracker('list')<>'[]' or public.medication_tracker('given',jsonb_build_object('id',d)) is not null then raise exception 'Other owner';end if;
+ perform set_config('request.jwt.claim.sub',actor::text,true);
+ if (public.medication_tracker('count')->>'count')::int<1 then raise exception 'Due';end if;
+ if public.medication_tracker('given',jsonb_build_object('id',d)) is distinct from 'true'::jsonb then raise exception 'Log';end if;
+ if public.medication_tracker('skipped',jsonb_build_object('id',d)) is distinct from 'false'::jsonb then raise exception 'Replay';end if;
+ perform public.medication_tracker('stop',jsonb_build_object('id',s));
+ if public.medication_tracker('calendar',jsonb_build_object('id',s))<>'[]' then raise exception 'Stopped';end if;
+ reset role;
+end $$;
+select 'passed' tracker;
+rollback;
