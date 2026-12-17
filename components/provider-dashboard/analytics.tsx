@@ -1,17 +1,18 @@
 "use client";
 import {useState} from "react";
-import {sampleReport,summarize,type Channel,type Row} from "@/lib/channel-report";
+import {showExamples,summarize,type Channel,type Row} from "@/lib/channel-report";
 import "./analytics.css";
 
 const usd=(c:number)=>(c/100).toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:c%100?2:0});
 const names={combined:"Combined",marketing:"Marketing",openings:"Smart Openings"};
 const rate=(n:number,d:number)=>d?Math.round(n/d*100)+"%":"—";
-export function Analytics({rows,initial}:{rows?:Row[]|null;initial:Channel}){
+export function Analytics({rows,initial,examples}:{examples?:Row[];rows?:Row[]|null;initial:Channel}){
  const [source,choose]=useState(initial);
  const [period,setPeriod]=useState(4);
  const [index,select]=useState(0);
- const [sample,setSample]=useState(rows===undefined);
- const {past,future,series,groups}=summarize(sample?sampleReport():rows??[],source,period);
+ const [choice,setSample]=useState<boolean>();
+ const sample=showExamples(rows,source,!!examples,choice);
+ const {past,future,series,groups}=summarize(sample?examples??[]:rows??[],source,period);
  const peak=Math.max(1,...series.map(w=>w.marketing+w.openings));
  const current=series[period-1-index];
  const label=(n:number)=>n===0?"Last 7 days":(7*n)+"–"+(7*n+6)+" days ago";
@@ -21,8 +22,8 @@ export function Analytics({rows,initial}:{rows?:Row[]|null;initial:Channel}){
  <div className="st-line"><h2>{names[source]} analytics</h2>
  <select value={period} aria-label="Report period" onChange={e=>{setPeriod(+e.target.value);select(0)}}>
  {[4,8,12].map(n=><option key={n} value={n}>Last {n} weeks</option>)}</select></div>
- <div className="st-line"><p>{sample?"Sample data · Fictional bookings and sales":"Connected accounts · Visit dates in Eastern time"}</p>
- {rows!==undefined&&<button onClick={()=>setSample(!sample)}>{sample?"View connected data":"Preview sample data"}</button>}</div>
+ <div className="st-line"><p>{sample?"Demo data · Fictional sales and bookings only":"Connected accounts · Visit dates in Eastern time"}</p>
+ {examples&&rows!=null&&<button onClick={()=>setSample(!sample)}>{sample?"View connected data":"Preview sample data"}</button>}</div>
  {!sample&&rows===null?<p role="alert">Analytics unavailable. Refresh to try again.</p>:<>
  <article className="st-card st-live"><div className="st-metrics">
  {[[usd(past.sales),"Recorded sales"],[past.booked,"Confirmed visits"],[source==="marketing"?past.paid:rate(past.booked,past.listed),source==="marketing"?"Redeemed":"Fill rate"],[source==="marketing"?usd(past.savings):past.paid,source==="marketing"?"Discounts given":"Paid visits"]].map(([v,k])=><div key={k}><strong>{v}</strong><p>{k}</p></div>)}

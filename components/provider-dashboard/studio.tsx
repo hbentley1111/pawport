@@ -20,7 +20,7 @@ const fees=[8500,6000,2500,9000];
 const money=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:0}).format(n/100);
 const tabs=["Overview","Calendar","Customers","Analytics","Business"];
 const icons=[LayoutDashboard,CalendarDays,Users,ChartColumn,Settings];
-export function Studio({name,offers,children,initial=0,visits,report,channel="combined"}:{report?:Row[]|null;channel?:Channel;visits?:Visit[]|null;name:string;offers:Offer[]|null;children:ReactNode;initial?:number}){
+export function Studio({name,offers,children,initial=0,visits,report,examples,channel="combined"}:{examples?:Row[];report?:Row[]|null;channel?:Channel;visits?:Visit[]|null;name:string;offers:Offer[]|null;children:ReactNode;initial?:number}){
  const [samples,setSamples]=useState(visits===undefined||visits?.length===0);
  const [tab,setTab]=useState(initial);
  const [day,setDay]=useState(0);
@@ -53,7 +53,7 @@ export function Studio({name,offers,children,initial=0,visits,report,channel="co
  <nav aria-label="Provider workspace">{tabs.map((label,i)=>{const Icon=icons[i];return <button key={label} aria-pressed={tab===i} onClick={()=>{setTab(i);setFilter("")}}><Icon size={18}/>{label}</button>})}</nav>
  {tab===4?children:<>
  <div className="st-heading"><div><p className="st-tag">PROVIDER · {tabs[tab]}</p><h1>{name}</h1></div><div className="st-actions"><Link className="st-primary" href="/provider/marketing">Marketing <ArrowUpRight size={17}/></Link><Link className="st-primary" href="/provider/openings">Smart Openings <ArrowUpRight size={17}/></Link></div></div>
- {tab===3?<Analytics rows={report} initial={channel}/>:<>
+ {tab===3?<Analytics examples={examples} rows={report} initial={channel}/>:<>
  {(tab===0||tab===1)&&<article className="st-card st-live"><h2>All bookings · Connected demo accounts</h2>
  {offers===null?<p>Schedule unavailable. Try again shortly.</p>:<>
  <div className="st-metrics">{[[offers.filter(o=>o.state==="open").length,"Open slots"],[pending.length,"Pending requests"],[bookings.length,"Confirmed"],[money(total),"Upcoming booking value"]].map(([v,k])=><div key={k}><strong>{v}</strong><p>{k}</p></div>)}</div>

@@ -22,13 +22,7 @@ export function summarize(rows:Row[],channel:Channel,weeks:number){
  }
  return {past:totals(past),future,series,groups:Array.from(groups,([key,list])=>({key,label:channel==="combined"?(key==="marketing"?"Marketing":"Smart Openings"):list[0].title??list[0].service,...totals(list)})).sort((a,b)=>b.sales-a.sales)};
 }
-export function sampleReport():Row[]{
- return Array.from({length:13},(_,n)=>n-1).flatMap(week=>
- (["marketing","openings"] as const).map(channel=>{
- const marketing=channel==="marketing",a=marketing?week%2===0:week%3===0;
- const booked=week<0?marketing?3:5:marketing?[8,5,7,4,6,3][week%6]:[6,8,4,7,3,5][week%6];
- const paid=week<0?0:booked-1;
- const price=marketing?a?6800:5400:a?8500:6000;
- return {channel,week,service:a?"Grooming":"Bath",campaign:marketing?a?"holiday":"spa":null,title:marketing?a?"Holiday grooming special":"Midweek bath":null,listed:booked+3,booked,held:week<0?1:0,paid,sales:price*paid,savings:marketing?paid*(a?1700:600):0,upcoming:week<0?price*booked:0};
- }));
+export function showExamples(rows:Row[]|null|undefined,channel:Channel,allowed:boolean,choice?:boolean){
+ if(!allowed||rows===null)return false;
+ return choice??!(rows??[]).some(r=>channel==="combined"||r.channel===channel);
 }

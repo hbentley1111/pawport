@@ -1,3 +1,4 @@
+import {demoReport} from "@/lib/demo-channel-data";
 import {campaignTimes} from "@/lib/promo-times";
 import {Marketing,Deals} from "@/components/promotions";
 
@@ -24,8 +25,8 @@ export default async function LayoutCheck({searchParams}:{searchParams:Promise<{
  const times=await campaignTimes();
  if(view==="marketing")return <ProviderFrame preview><div inert><Marketing sites={[site]} times={times} stats={[{campaign:"holiday",title:"Holiday grooming special",service:"Grooming",discount:20,radius:50,audience:"nearby",slots:3,available:1,holds:0,bookings:2,redeemed:1,sales:6800}]}/></div></ProviderFrame>;
  if(view==="deals")return <AppFrame><div inert><Deals offers={offers.map((o,i)=>({...o,starts:times[4+i],discount:[20,15,10][i],site:o.id,campaign:o.id,radius:50,audience:"nearby",past:false,unread:true,title:["Holiday grooming special","New patient visit","Weekend boarding"][i]}))} pets={[{id:"demo",name:"Cooper"}]} zip="28027" radius={50} pref={{}}/></div></AppFrame>;
- if(view==="analytics"||view==="analytics-marketing"||view==="analytics-openings")return <ProviderFrame preview><Studio name="Cuts Grooming Studio — Demo" offers={[]} initial={3} channel={view==="analytics-marketing"?"marketing":view==="analytics-openings"?"openings":"combined"}><p>Sign in to manage your business.</p></Studio></ProviderFrame>;
- if(view?.startsWith("studio"))return <ProviderFrame preview><Studio name="Cuts Grooming Studio — Demo" offers={offers.slice(0,1)} initial={["studio","studio-calendar","studio-customers","studio-analytics"].indexOf(view)>0?["studio","studio-calendar","studio-customers","studio-analytics"].indexOf(view):0}><p>Sign in to manage your business.</p></Studio></ProviderFrame>;
+ if(view==="analytics"||view==="analytics-marketing"||view==="analytics-openings")return <ProviderFrame preview><Studio examples={demoReport(process.env)} name="Cuts Grooming Studio — Demo" offers={[]} initial={3} channel={view==="analytics-marketing"?"marketing":view==="analytics-openings"?"openings":"combined"}><p>Sign in to manage your business.</p></Studio></ProviderFrame>;
+ if(view?.startsWith("studio"))return <ProviderFrame preview><Studio examples={demoReport(process.env)} name="Cuts Grooming Studio — Demo" offers={offers.slice(0,1)} initial={["studio","studio-calendar","studio-customers","studio-analytics"].indexOf(view)>0?["studio","studio-calendar","studio-customers","studio-analytics"].indexOf(view):0}><p>Sign in to manage your business.</p></Studio></ProviderFrame>;
  if(view==="pets"||view==="records")return <div inert><HouseholdDashboard household="Miller family" pets={[{...demoPet,name:"Cooper"},{...demoPet,id:"sample-three",name:"Bella",breed:"Labrador Retriever"},{...demoPet,id:"sample-two",name:"Luna",species:"Cat",breed:"Domestic Shorthair"}]} vaccinations={demoVaccinations} recordsMode={view==="records"} showCareSummary={false}/></div>;
  return <AppFrame><div inert>
  {view==="provider"?<div className="services-page ep-services"><OpeningSchedule sites={[site]} offers={offers.slice(0,2).map(o=>({...o,...site}))} times={offers.map(o=>o.starts)}/></div>:
