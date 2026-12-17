@@ -25,5 +25,6 @@ export default async function Dashboard() {
   const management=organizations?<ProviderDashboard organizations={organizations} ecosystemCounts={ecosystemCounts}/>:<p role="status">Business dashboard is temporarily unavailable.</p>;
   if(!business||!linkedDemo)return <ProviderFrame>{management}</ProviderFrame>;
   const {data,error}=await db.rpc("linked_demo_list",{p_view:"provider",p_request:null});
-  return <ProviderFrame><MarketRefresh delay={30000} repeat/><Studio name={organizations?.length===1?business.name:"All accessible businesses"} offers={error?null:(data??[]) as Offer[]}>{management}</Studio></ProviderFrame>;
+  const history=await db.rpc("demo_visit_log",{p_action:"schedule"});
+  return <ProviderFrame><MarketRefresh delay={30000} repeat/><Studio visits={history.error?null:history.data} name={organizations?.length===1?business.name:"All accessible businesses"} offers={error?null:(data??[]) as Offer[]}>{management}</Studio></ProviderFrame>;
 }

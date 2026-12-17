@@ -1,3 +1,5 @@
+import {VisitInbox,type Visit} from "@/components/provider-dashboard/visits";
+import {linkedDemo} from "@/lib/linked-demo";
 import {BookingUpdates} from "@/components/linked-booking";
 import Link from "next/link";
 import { z } from "zod";
@@ -27,6 +29,7 @@ export default async function Notifications({
   } catch {
     bad = true;
   }
+  const requests=linkedDemo&&!cursor?await db.rpc("demo_visit_log",{p_action:"inbox"}):null;
   const page = bad ? null : await notifications(db, unread, cursor);
   return (
     <AppFrame>
@@ -41,6 +44,7 @@ export default async function Notifications({
           </div>
           <NotificationAction action="all">Mark all read</NotificationAction>
         </header>
+        <VisitInbox rows={(requests?.data??[]) as Visit[]} unread={unread}/>
         {!cursor&&<BookingUpdates unread={unread}/>} 
         <nav className="care-view-tabs" aria-label="Notification filter">
           <Link
