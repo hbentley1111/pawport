@@ -6,3 +6,5 @@ Local git and registry access unavailable. Run repository tests, TypeScript and 
 Pending: migration reconciliation, scanner, real-file processing, clinical imports, access and browser testing. No release clearance.
 
 First full run c68f60b: 359 passed, 8 failed, 4 skipped. Updated branding, navigation and database fixtures. Local Node parser and identity checks passed 12/12 including placeholder chips and invalid calendar dates. Incoming extraction acceptance disabled in UI and action pending screening. Database review policy still needs tightening.
+
+0c2724c: typecheck and lint passed. 388 passed, 1 failed, 4 skipped. Missing isolated Luna approval migration recovered verbatim from development history. New policy limits authenticated review updates to rejection, confirmed in development policy catalog. One existing approval retained. Awaiting fresh migration replay. No production changes.
