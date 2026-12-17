@@ -1,16 +1,13 @@
 "use client";
-import {useState,useEffect} from "react";
+import {useState} from "react";
+import {useCareClock,useLocalZone} from "./care/local-time";
 import {medication} from "@/app/care/medications/actions";
 export function MedicationForm({pets}:{pets:{id:string;name:string}[]}){
- const [zone,setZone]=useState("");
- const [date,setDate]=useState("");
+ const zone=useLocalZone();
+ const clock=useCareClock(0);
+ const now=new Date(clock);
+ const date=clock?new Date(clock-now.getTimezoneOffset()*60000).toISOString().slice(0,10):"";
  const [times,setTimes]=useState(1);
- useEffect(()=>{
-  const now=new Date();
-  const local=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
-  setDate(local);
-  setZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
- },[]);
  return <form className="op-publish" action={medication}>
  <label>Pet<select name="id" required>{pets.map(p=><option value={p.id} key={p.id}>{p.name}</option>)}</select></label>
  <label>Medication name<input required maxLength={100} name="medicine" autoComplete="off"/></label>
