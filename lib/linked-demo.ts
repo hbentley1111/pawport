@@ -2,7 +2,7 @@ export const linkedDemo=process.env.NEXT_PUBLIC_SUPABASE_URL==="https://pmkqdzbj
 export const providerPath="/provider/openings";
 export const ownerPath="/openings/nearby";
 export type Site={id:string;provider:string;zip:string};
-export type Offer=Site&{service:string;starts:string;cents:number;discount:number;request:string|null;state:"open"|"pending"|"confirmed"|"declined";expires:string|null;seen:boolean|null;pet:string|null};
+export type Offer=Site&{service:string;starts:string;cents:number;discount:number;request:string|null;state:"open"|"pending"|"confirmed"|"declined"|"cancelled";expires:string|null;seen:boolean|null;pet:string|null};
 export function slotLabel(value:string){
  return new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",dateStyle:"medium",timeStyle:"short"}).format(new Date(value))+" ET";
 }

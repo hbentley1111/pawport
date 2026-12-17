@@ -24,9 +24,11 @@ export function NotificationBell() {
       }
     };
     void refresh();
+    const timer=process.env.NEXT_PUBLIC_SUPABASE_URL==="https://pmkqdzbjvotawouzgzjl.supabase.co"?window.setInterval(()=>{if(!document.hidden)void refresh();},60000):undefined;
     window.addEventListener("focus", refresh);
     window.addEventListener("pawport:notifications-updated", refresh);
     return () => {
+      window.clearInterval(timer);
       controller.abort();
       window.removeEventListener("focus", refresh);
       window.removeEventListener("pawport:notifications-updated", refresh);

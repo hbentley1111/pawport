@@ -1,0 +1,21 @@
+import {notFound} from "next/navigation";
+import {NearbyPanel} from "@/components/nearby-panel";
+import {OpeningSchedule} from "@/components/opening-schedule";
+import {linkedDemo,type Offer} from "@/lib/linked-demo";
+import {AppFrame} from "@/components/app-frame";
+export const dynamic="force-dynamic";
+export const metadata={robots:{index:false,follow:false}};
+export default async function LayoutCheck({searchParams}:{searchParams:Promise<{view?:string}>}){
+ if(!linkedDemo||process.env.VERCEL_ENV!=="preview"||process.env.VERCEL_GIT_COMMIT_REF!=="everpaw-mobile")notFound();
+ const site={id:"fictional",provider:"Cuts Grooming Studio",zip:"28027"};
+ const offers: (Offer&{distance:number})[]=["Grooming","Veterinary care","Boarding"].map((service,i)=>({
+ ...site,id:"sample"+i,provider:[site.provider,"Concord Veterinary Clinic","Meadow Creek Pet Lodge"][i],distance:[0,4.2,8.9][i],service,
+ state:"open",starts:["2026-12-22T15:30:00Z","2026-12-22T19:00:00Z","2026-12-23T13:00:00Z"][i],
+ request:null,pet:null,seen:null,expires:null,cents:[8500,11000,7200][i],discount:[10,15,0][i]
+ }));
+ const {view}=await searchParams;
+ return <AppFrame><div inert>
+ {view==="provider"?<div className="services-page ep-services"><OpeningSchedule sites={[site]} offers={offers.slice(0,2)} times={offers.map(o=>o.starts)}/></div>:
+ <NearbyPanel zip="28027" radius={10} category="All" valid watch={null} offers={offers} pets={[{id:"demo",name:"Luna"}]}/>}
+ </div></AppFrame>;
+}

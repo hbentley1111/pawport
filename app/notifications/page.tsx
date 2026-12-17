@@ -33,10 +33,10 @@ export default async function Notifications({
       <main className="care-page">
         <header className="care-heading">
           <div>
-            <p className="eyebrow">YOUR PETTHREAD UPDATES</p>
+            <p className="eyebrow">EVERPAW UPDATES</p>
             <h1>Notifications</h1>
             <p className="muted">
-              What PetThread has told you, all in one place.
+              Care reminders, booking decisions and new openings.
             </p>
           </div>
           <NotificationAction action="all">Mark all read</NotificationAction>

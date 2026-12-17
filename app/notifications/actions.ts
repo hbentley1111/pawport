@@ -24,6 +24,8 @@ export async function notificationAction(
         });
   if (r.error) return { error: "Could not update notifications." };
   if(linkedDemo&&action.data==="all"){
+    const read=await db.rpc("linked_watch",{p_action:"seen"});
+    if(read.error)return {error:"Opening alerts unavailable."};
     const updates=await db.rpc("linked_demo_list",{p_view:"updates"});
     if(updates.error)return {error:"Booking updates unavailable."};
     for(const row of (updates.data??[]) as Offer[]){

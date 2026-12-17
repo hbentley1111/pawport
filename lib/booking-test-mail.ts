@@ -11,7 +11,7 @@ export async function sendTestReview(c:Config,o:Offer,send:typeof fetch,now:numb
  if(!mailReady(c))return "disabled";
  if(o.state!=="pending"||!o.request||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(o.request)
    ||!o.expires||!(Date.parse(o.expires)>now)||!(Date.parse(o.starts)>now)||
-   !["Grooming","Nail trim","Bath"].includes(o.service))return "unavailable";
+   !["Grooming","Nail trim","Bath","Boarding","Veterinary care"].includes(o.service))return "unavailable";
  const link="https://"+c.host+"/provider/openings?request="+o.request;
  const body={
   from:c.sender,to:[c.recipient],subject:"EverPaw demo | Review an appointment request",

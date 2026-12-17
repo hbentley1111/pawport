@@ -1,34 +1,25 @@
-import Link from "next/link";
 import {notFound} from "next/navigation";
 import {AppFrame} from "@/components/app-frame";
 import {ownerSession} from "@/lib/pet-data";
 import {linkedDemo,scopedZip,type Offer} from "@/lib/linked-demo";
-import {BookingNotice,OfferDetails} from "@/components/linked-booking";
 import {MarketRefresh} from "@/components/market-refresh";
-import {changeBooking} from "../linked-actions";
+import {NearbyPanel,type Watch} from "@/components/nearby-panel";
+import {radii,services,categoryOf,miles,searchAreas} from "@/lib/opening-search";
 export const dynamic="force-dynamic";
-export default async function Nearby({searchParams}:{searchParams:Promise<{zip?:string;notice?:string}>}){
+export default async function Nearby({searchParams}:{searchParams:Promise<{zip?:string;radius?:string;category?:string;notice?:string}>}){
  if(!linkedDemo)notFound();
  const q=await searchParams;
- const zip=scopedZip(q.zip??"28027");
  const {db}=await ownerSession();
- const [slots,pets]=await Promise.all([db.rpc("linked_demo_list",{p_view:"owner",p_zip:zip}),db.from("pets").select("id,name").order("name")]);
- const offers=(slots.data??[]) as Offer[];
- return <AppFrame><main className="care-page ep-inbox">
- <Link href="/openings" className="document-link">← Openings</Link>
- <header><p className="eyebrow">SMART OPENINGS · TWO-ACCOUNT DEMO</p><h1>Nearby appointments</h1>
- <p>Search by exact ZIP code. Demo appointments only. No charges or emails.</p></header>
- <form className="account-card" method="get"><label>ZIP code<input required name="zip" inputMode="numeric" pattern="[0-9]{5}" maxLength={5} defaultValue={zip??""}/></label><button className="button">Find openings</button></form>
- <BookingNotice code={q.notice}/>
- <MarketRefresh delay={30000}/>
- {!zip?<p>Enter a five-digit ZIP code.</p>:slots.error||pets.error?<p role="alert">Couldn’t load nearby appointments.</p>:!offers.length?<p>No openings in {zip}. Ask the demo provider to publish a cancellation in 28027.</p>:offers.map(o=>
- <article className="account-card" key={o.id}><OfferDetails offer={o}/>
- {o.state==="open"?pets.data?.length?<form action={changeBooking}>
- <input type="hidden" name="zip" value={zip}/><input type="hidden" name="id" value={o.id}/>
- <label>Choose your pet<select name="pet" required defaultValue=""><option disabled value="">Select a pet</option>{pets.data.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
- <button className="button" name="action" value="claim">Claim this spot</button>
- <p className="muted">We’ll hold the spot for up to 10 minutes while the provider responds.</p>
- </form>:<p>Add a pet before claiming.</p>:<Link className="document-link" href={o.state==="confirmed"?"/appointments":"/notifications"}>{o.state==="confirmed"?"Confirmed · View calendar":"Awaiting provider · View updates"}</Link>}
- </article>)}
- </main></AppFrame>;
+ const [areas,saved,pets]=await Promise.all([db.rpc("linked_watch",{p_action:"areas"}),db.rpc("linked_watch",{p_action:"current"}),db.from("pets").select("id,name").order("name")]);
+ const watch=saved.data as Watch|null;
+ const zip=scopedZip(q.zip??watch?.zip??"28027")??"";
+ const radius=Number(q.radius??watch?.radius??10);
+ const category=q.category??watch?.category??"All";
+ const valid=!!zip&&miles(zip,zip)!==null&&radii.includes(radius)&&services.includes(category);
+ const targets=valid?searchAreas(zip,radius,areas.data??[]):[];
+ const slots=targets.length?await db.rpc("linked_demo_list",{p_view:"owner",p_zip:targets.join(",")}):null;
+ const offers=((slots?.data??[]) as Offer[]).filter(o=>category==="All"||categoryOf(o.service)===category)
+ .map(o=>({...o,distance:miles(zip,o.zip)??Infinity})).filter(o=>o.distance<=radius)
+ .sort((a,b)=>a.distance-b.distance||Date.parse(a.starts)-Date.parse(b.starts));
+ return <AppFrame><MarketRefresh delay={30000}/><NearbyPanel zip={zip} radius={radius} category={category} notice={q.notice} watch={watch} offers={offers} pets={pets.data??[]} valid={valid} failed={!!(areas.error||saved.error||pets.error||slots?.error)}/></AppFrame>;
 }

@@ -18,8 +18,8 @@ export async function GET() {
   });
   let extra=0;
   if(linkedDemo){
-    const updates=await db.rpc("linked_demo_list",{p_view:"updates"});
-    extra=((updates.data??[]) as Offer[]).filter(row=>!row.seen).length;
+    const [updates,matches]=await Promise.all(["updates","matches"].map(p_view=>db.rpc("linked_demo_list",{p_view})));
+    extra=([...(updates.data??[]),...(matches.data??[])] as Offer[]).filter(row=>!row.seen).length;
   }
   return NextResponse.json(
     r.error
