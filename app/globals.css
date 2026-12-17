@@ -4727,3 +4727,10 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
  .ep-health .health-documents{grid-row:1}
  .ep-health .health-layout > :is(.health-documents,.health-vaccinations){gap:10px}
 }
+
+.auth-page .button,.setup-page .button,
+.ep-health .ep-trust-details > summary,.ep-health .record-disclosure > summary {
+ min-height:44px;box-sizing:border-box;
+}
+.ep-health .ep-trust-details > summary,.ep-health .record-disclosure > summary {padding-block:10px}
+.ep-health .record-disclosure {padding-block:6px}
