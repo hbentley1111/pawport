@@ -1,3 +1,4 @@
+import {businessLanding} from "@/lib/provider-landing";
 import { AppFrame } from "@/components/app-frame";
 import { TodayDashboard } from "@/components/today/dashboard";
 import { redirect } from "next/navigation";
@@ -28,6 +29,7 @@ export default async function Home() {
     .maybeSingle();
   if (hError) throw new Error("Unable to load household.");
   if (!household) {
+    if (await businessLanding(db)) redirect("/provider/dashboard");
     const { data: memberships } = await db
       .from("provider_memberships")
       .select("provider_id")

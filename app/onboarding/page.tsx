@@ -1,3 +1,4 @@
+import {businessLanding} from "@/lib/provider-landing";
 import { redirect } from "next/navigation";
 import { Brand } from "@/components/dashboard";
 import { HouseholdForm, PetForm } from "@/components/forms";
@@ -16,6 +17,7 @@ export default async function Onboarding() {
     .eq("owner_id", user.id)
     .maybeSingle();
   if (error) throw new Error("Unable to load household.");
+  if (!h && await businessLanding(db)) redirect("/provider/dashboard");
   if (h) {
     const { count, error } = await db
       .from("pets")
