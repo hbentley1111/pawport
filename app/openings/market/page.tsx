@@ -36,11 +36,7 @@ async function loadMarket(){
 export default async function Market({searchParams}:{searchParams:Promise<{notice?:string}>}){
  guard();
  const notice=notices.get((await searchParams).notice??"");
- const [o,c,p]=await Promise.all([
-  db.from("market_openings").select("*").gt("starts_at",new Date().toISOString()).order("starts_at").limit(50),
-  db.from("market_claims").select("opening_id,pet_id,status,created_at,attempt_id").order("created_at",{ascending:false}),
-  db.from("pets").select("id,name").order("name")
- ]);
+ const {o,c,p,now}=await loadMarket();
  async function simulate(){
   "use server";
   guard();
