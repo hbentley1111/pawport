@@ -50,7 +50,7 @@ export function Studio({name,offers,children,initial=0,visits}:{visits?:Visit[]|
  return <div className="studio">
  <nav aria-label="Provider workspace">{tabs.map((label,i)=>{const Icon=icons[i];return <button key={label} aria-pressed={tab===i} onClick={()=>{setTab(i);setFilter("")}}><Icon size={18}/>{label}</button>})}</nav>
  {tab===4?children:<>
- <div className="st-line"><div><p className="st-tag">PROVIDER · {tabs[tab]}</p><h1>{name}</h1></div><Link className="st-primary" href="/provider/openings">Smart Openings <ArrowUpRight size={17}/></Link></div>
+ <div className="st-line"><div><p className="st-tag">PROVIDER · {tabs[tab]}</p><h1>{name}</h1></div><Link className="st-primary" href="/provider/marketing">Marketing <ArrowUpRight size={17}/></Link><Link className="st-primary" href="/provider/openings">Smart Openings <ArrowUpRight size={17}/></Link></div>
  {(tab===0||tab===1||tab===3)&&<article className="st-card st-live"><h2>Smart Openings · Connected demo accounts</h2>
  {offers===null?<p>Schedule unavailable. Try again shortly.</p>:<>
  <div className="st-metrics">{[[offers.filter(o=>o.state==="open").length,"Open slots"],[pending.length,"Pending requests"],[bookings.length,"Confirmed"],[money(total),"Upcoming booking value"]].map(([v,k])=><div key={k}><strong>{v}</strong><p>{k}</p></div>)}</div>

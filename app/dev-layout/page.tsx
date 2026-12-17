@@ -1,3 +1,5 @@
+import {Marketing,Deals} from "@/components/promotions";
+import {availableTimes} from "@/lib/linked-demo";
 import {ProviderFrame} from "@/components/provider-dashboard/frame";
 import {Studio} from "@/components/provider-dashboard/studio";
 import {HouseholdDashboard} from "@/components/household-dashboard";
@@ -18,6 +20,9 @@ export default async function LayoutCheck({searchParams}:{searchParams:Promise<{
  request:null,pet:null,seen:null,expires:null,cents:[8500,11000,7200][i],discount:[10,15,0][i]
  }));
  const {view}=await searchParams;
+ const times=availableTimes(Date.now());
+ if(view==="marketing")return <ProviderFrame preview><div inert><Marketing sites={[site]} times={times} stats={[{campaign:"holiday",title:"Holiday grooming special",service:"Grooming",discount:20,radius:50,audience:"nearby",slots:3,available:1,holds:0,bookings:2,redeemed:1,sales:6800}]}/></div></ProviderFrame>;
+ if(view==="deals")return <AppFrame><div inert><Deals offers={offers.map((o,i)=>({...o,starts:times[4+i],discount:[20,15,10][i],site:o.id,campaign:o.id,radius:50,audience:"nearby",past:false,unread:true,title:["Holiday grooming special","New patient visit","Weekend boarding"][i]}))} pets={[{id:"demo",name:"Cooper"}]} zip="28027" radius={50} pref={{}}/></div></AppFrame>;
  if(view?.startsWith("studio"))return <ProviderFrame preview><Studio name="Cuts Grooming Studio — Demo" offers={offers.slice(0,1)} initial={["studio","studio-calendar","studio-customers","studio-analytics"].indexOf(view)>0?["studio","studio-calendar","studio-customers","studio-analytics"].indexOf(view):0}><p>Sign in to manage your business.</p></Studio></ProviderFrame>;
  if(view==="pets"||view==="records")return <div inert><HouseholdDashboard household="Miller family" pets={[{...demoPet,name:"Cooper"},{...demoPet,id:"sample-three",name:"Bella",breed:"Labrador Retriever"},{...demoPet,id:"sample-two",name:"Luna",species:"Cat",breed:"Domestic Shorthair"}]} vaccinations={demoVaccinations} recordsMode={view==="records"} showCareSummary={false}/></div>;
  return <AppFrame><div inert>

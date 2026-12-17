@@ -1,0 +1,6 @@
+.promotions progress{width:100%;accent-color:#40dfce}
+.promotions details form{margin-top:16px}
+.promotions .op-publish label.promo-check{display:flex;align-items:center;gap:10px;min-height:48px;color:#eaf5ff}
+.promotions.op-shell form label.promo-check input[type=checkbox]{width:22px;height:22px;min-height:22px;flex-shrink:0;accent-color:#2563eb;appearance:auto}
+.promotions .op-heading p:last-child{letter-spacing:normal;color:#c1d4e8;font-size:15px;font-weight:400}
+.promotions .op-panel h2{font-size:21px}

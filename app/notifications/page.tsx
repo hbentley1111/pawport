@@ -1,3 +1,5 @@
+import {promoFeed} from "@/lib/promo-feed";
+import {PromoAlerts} from "@/components/promo-alerts";
 import {VisitInbox,type Visit} from "@/components/provider-dashboard/visits";
 import {linkedDemo} from "@/lib/linked-demo";
 import {BookingUpdates} from "@/components/linked-booking";
@@ -30,6 +32,7 @@ export default async function Notifications({
     bad = true;
   }
   const requests=linkedDemo&&!cursor?await db.rpc("demo_visit_log",{p_action:"inbox"}):null;
+  const promos=linkedDemo&&!cursor?await promoFeed(db):[];
   const page = bad ? null : await notifications(db, unread, cursor);
   return (
     <AppFrame>
@@ -44,6 +47,7 @@ export default async function Notifications({
           </div>
           <NotificationAction action="all">Mark all read</NotificationAction>
         </header>
+        {linkedDemo&&!cursor&&<><Link className="document-link" href="/deals">Deals Near You · Promotional preferences</Link><PromoAlerts offers={promos.filter(o=>!unread||o.unread)}/></>}
         <VisitInbox rows={(requests?.data??[]) as Visit[]} unread={unread}/>
         {!cursor&&<BookingUpdates unread={unread}/>} 
         <nav className="care-view-tabs" aria-label="Notification filter">
