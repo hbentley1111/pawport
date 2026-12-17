@@ -1,17 +1,20 @@
 "use client";
 import { useState } from "react";
+import { vaccinationApproval } from "@/lib/inbox-review-validation";
 const initial = ["Rabies","FVRCP"].map(name=>({name,date:"2026-12-16",due:"2027-12-16",selected:true}));
 export function InboxBetaReview(){
  const [rows,setRows]=useState(initial);
  const [confirmed,setConfirmed]=useState(false);
  const [reviewed,setReviewed]=useState(false);
  const selected=rows.filter(r=>r.selected);
- const valid=selected.length>0&&selected.every(r=>r.name.trim()&&r.date&&r.due&&r.due>=r.date);
+ const validation=vaccinationApproval.safeParse({confirmed,records:selected});
+ const valid=validation.success;
  return <article className="routine-card"><p className="eyebrow">FICTIONAL BETA PREVIEW</p><h3>Sample vaccination review</h3><p>EverPaw Demo Animal Hospital · Luna</p><p className="muted">Illustrative fixture only. No quarantined attachment has been opened or scanned.</p>
  <label><input type="checkbox" checked={confirmed} onChange={e=>{setConfirmed(e.target.checked);setReviewed(false);}}/> I confirm this fictional record belongs to Luna.</label>
  {rows.map((r,i)=><section key={i} className="routine-card"><label><input type="checkbox" checked={r.selected} onChange={e=>{setRows(old=>old.map((v,j)=>j===i?{...v,selected:e.target.checked}:v));setReviewed(false);}}/> Include vaccination</label>
  {(["name","date","due"] as const).map(field=><label key={field} style={{display:"block",marginTop:8}}>{field==="name"?"Vaccination":field==="date"?"Administered":"Next due"}<input style={{display:"block",maxWidth:"100%"}} type={field==="name"?"text":"date"} value={r[field]} onChange={e=>{setRows(old=>old.map((v,j)=>j===i?{...v,[field]:e.target.value}:v));setReviewed(false);}}/></label>)}</section>)}
  <button type="button" className="button" disabled={!confirmed||!valid} onClick={()=>setReviewed(true)}>Preview approval of {selected.length} records</button>
+ {confirmed&&!validation.success&&<p role="status">{validation.error.issues[0]?.message}</p>}
  {reviewed&&<p role="status">Review preview complete. No medical records were saved.</p>}
  <p className="muted">Changes are local to this preview and reset on reload. Saving is disabled.</p></article>;
 }
