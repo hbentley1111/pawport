@@ -69,7 +69,7 @@ test("create and edit fields preserve required title, type and status", () => {
   assert.match(edit, /value="cancelled"[^>]*selected/);
   assert.match(edit, /&lt;script&gt;/);
 });
-test("Care is reachable on desktop and five-item mobile navigation; records remain accessible", () => {
+test("Care is reachable on desktop and six-item mobile navigation; records remain accessible", () => {
   for (const mobile of [false, true]) {
     const html = renderToStaticMarkup(
       createElement(AppNavigationLinks, {
@@ -78,7 +78,7 @@ test("Care is reachable on desktop and five-item mobile navigation; records rema
       }),
     );
     assert.match(html, /<a(?=[^>]*href="\/care")(?=[^>]*aria-current="page")/);
-    assert.equal((html.match(/<a /g) || []).length, mobile ? 5 : 6);
+    assert.equal((html.match(/<a /g) || []).length, 6);
   }
   assert.match(
     readFileSync("app/appointments/page.tsx", "utf8"),

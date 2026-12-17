@@ -6,7 +6,7 @@ export function TrustBadge({ trust }: { trust: Trust }) {
   const pending = !verified && trust.request_status === "pending";
   const revoked = trust.request_status === "revoked";
   const Icon = verified ? ShieldCheck : revoked ? ShieldX : pending ? Clock3 : ShieldAlert;
-  const label = verified ? "Veterinarian verified" : revoked ? "Verification revoked" : pending ? "Pending verification" : trustLabel(trust) === "Document supported" ? "Unverified · Owner uploaded" : "Unverified · Owner entered";
+  const label = verified ? "Veterinarian verified" : revoked ? "Verification revoked" : pending ? "Pending verification" : trustLabel(trust) === "Document supported" ? "Document supported · Unverified" : "Unverified · Owner entered";
   return (
     <div className="trust-detail">
       <span className={`trust-badge ${verified ? "trust-verified" : "trust-document"}`} style={{background: verified ? "#103344" : "#352a1b", color: verified ? "#67e8f9" : "#fcd58a", border: "1px solid currentColor"}}>

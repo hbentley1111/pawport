@@ -18,30 +18,30 @@ test("legacy record labels render the new brand without changing trust or source
       },
     }),
   );
-  assert.match(html, /PetThread preventive-care guidance/);
+  assert.match(html, /EverPaw preventive-care guidance/);
   assert.doesNotMatch(html, /Pawport|Vet verified/);
   assert.equal(
     brandLabel("Confirmed through Pawport"),
-    "Confirmed through PetThread",
+    "Confirmed through EverPaw",
   );
-  assert.equal(brandLabel("pawport_to_partner"), "PetThread to partner");
-  assert.equal(brandLabel("partner_to_pawport"), "Partner to PetThread");
+  assert.equal(brandLabel("pawport_to_partner"), "EverPaw to partner");
+  assert.equal(brandLabel("partner_to_pawport"), "Partner to EverPaw");
   assert.equal(brandLabel("Vet verified"), "Vet verified");
   assert.equal(brandLabel("My Pawport note"), "My Pawport note");
   assert.match(
     preventiveExplanation("Pawport shows this general topic for dogs."),
-    /^PetThread/,
+    /^EverPaw/,
   );
 });
 
 test("wordmark, metadata and original hero retain safe links and identity", () => {
   const html = renderToStaticMarkup(React.createElement(Brand));
-  assert.match(html, /aria-label="PetThread home"/);
+  assert.match(html, /aria-label="EverPaw home"/);
   assert.match(html, /href="\/"/);
   assert.doesNotMatch(html, /pawport/i);
   const meta = readFileSync("app/layout.tsx", "utf8");
-  assert.match(meta, /PetThread \| Everything your pet needs, connected\./);
-  assert.match(meta, /applicationName: "PetThread"/);
+  assert.match(meta, /EverPaw \| A lifetime of better care\./);
+  assert.match(meta, /applicationName: "EverPaw"/);
   assert.match(meta, /openGraph:/);
   assert.match(meta, /twitter:/);
   assert.equal(

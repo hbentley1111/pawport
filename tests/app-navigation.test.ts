@@ -9,7 +9,7 @@ import {
 } from "../components/app-navigation-links";
 import { HouseholdQuickAccess } from "../components/household-quick-access";
 import { Brand } from "../components/brand";
-test("desktop and mobile navigation expose the desktop destinations and five mobile destinations with text labels", () => {
+test("desktop and mobile navigation expose the desktop destinations and six mobile destinations with text labels", () => {
   for (const mobile of [false, true]) {
     const html = renderToStaticMarkup(
       createElement(AppNavigationLinks, {
@@ -17,27 +17,22 @@ test("desktop and mobile navigation expose the desktop destinations and five mob
         mobile,
       }),
     );
-    for (const label of mobile
-      ? ["Home", "Pets", "Care", "Services", "Account"]
-      : ["Home", "Pets", "Records", "Care", "Services", "Account"])
+    for (const label of ["Home", "Pets", "Records", "Care", "Services", "Account"])
       assert.match(html, new RegExp(`<span>${label}</span>`));
-    for (const href of mobile
-      ? ["/", "/pets", "/care", "/services", "/account"]
-      : ["/", "/pets", "/records", "/care", "/services", "/account"])
+    for (const href of ["/", "/pets", "/records", "/care", "/services", "/account"])
       assert.ok(html.includes(`href="${href}"`));
     assert.equal((html.match(/aria-current="page"/g) || []).length, 1);
     assert.match(
       html,
       /<a(?=[^>]*href="\/services")(?=[^>]*aria-current="page")[^>]*>/,
     );
-    assert.match(html, /aria-label="(?:Mobile )?PetThread navigation"/);
+    assert.match(html, /aria-label="(?:Mobile )?EverPaw navigation"/);
     assert.doesNotMatch(html, /Vaccinations|Share Passport/);
-    assert.equal((html.match(/<a /g) || []).length, mobile ? 5 : 6);
-    if (mobile) assert.doesNotMatch(html, /href="\/records"/);
+    assert.equal((html.match(/<a /g) || []).length, 6);
   }
   assert.match(
     renderToStaticMarkup(createElement(Brand)),
-    /<a(?=[^>]*href="\/")(?=[^>]*class="brand")(?=[^>]*aria-label="PetThread home")[^>]*>/,
+    /<a(?=[^>]*href="\/")(?=[^>]*class="brand")(?=[^>]*aria-label="EverPaw home")[^>]*>/,
   );
 });
 test("route-derived selection distinguishes home, pet profiles, records and detail pages", () => {

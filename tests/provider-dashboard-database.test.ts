@@ -175,6 +175,8 @@ test("Provider dashboard: scoped business authority, invitation lifecycle and pr
         schemaname: string;
         tablename: string;
         policyname: string;
+        cmd: string;
+        permissive: string;
       }>("select * from pg_policies order by schemaname,tablename,policyname")
     ).rows;
     // Phases 9B/9C add separate private document buckets. Preserve the exact old policy
@@ -203,8 +205,19 @@ test("Provider dashboard: scoped business authority, invitation lifecycle and pr
       additions.map((p) => p.policyname),
       insurancePolicyNames,
     );
+    const inboxPolicies = [
+      "inbound_emails.inbox_read.SELECT","inbound_emails.inbox_review.UPDATE","inbound_emails.inbox_simulate.INSERT",
+      "inbox_attachments.attachment_owner.SELECT","inbox_beta_approvals.beta_approval_insert.INSERT","inbox_beta_approvals.beta_approval_read.SELECT",
+      "inbox_extractions.extraction_owner.SELECT","inbox_extractions.extraction_review.UPDATE","inbox_processing_jobs.job_owner.SELECT",
+      "market_claims.market_claim_insert.INSERT","market_claims.market_claim_read.SELECT","market_openings.market_demo_insert.INSERT","market_openings.market_read.SELECT",
+      "pet_email_aliases.alias_create.INSERT","pet_email_aliases.alias_read.SELECT"
+    ];
+    const extra = afterPolicies.filter(p=>p.schemaname==="public" && inboxPolicies.includes([p.tablename,p.policyname,p.cmd].join(".")));
+    const quarantine = afterPolicies.filter(p=>p.schemaname==="storage" && p.tablename==="objects" && p.policyname==="inbox_quarantine_no_client" && p.cmd==="ALL" && p.permissive==="RESTRICTIVE");
+    assert.equal(quarantine.length,1);
+    assert.deepEqual(extra.map(p=>p.policyname).sort(),inboxPolicies.map(key=>key.split(".")[1]).sort());
     assert.deepEqual(
-      afterPolicies.filter((p) => !additions.includes(p)),
+      afterPolicies.filter((p) => !additions.includes(p) && !extra.includes(p) && !quarantine.includes(p)),
       beforePolicies,
     );
     assert.ok(

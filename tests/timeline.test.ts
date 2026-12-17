@@ -147,7 +147,7 @@ test("empty state, recent preview maximum, pet navigation and timeline dates", (
     /<a(?=[^>]*href="[^\"]*\/timeline")(?=[^>]*aria-current="page")/,
   );
   assert.match(nav, /Health Records/);
-  assert.match(nav, /Share Passport/);
+  assert.match(nav, /Share Health ID/);
 });
 test("private photo access, broken-photo fallback, filters, cursor bounds and authoritative source links remain explicit", () => {
   const route = readFileSync(
