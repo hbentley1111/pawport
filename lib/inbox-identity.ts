@@ -1,6 +1,6 @@
 type Identity={name?:string|null;species?:string|null;breed?:string|null;birthDate?:string|null;microchip?:string|null};
 const norm=(v:string)=>v.trim().toLowerCase().replace(/\s+/g," ");
-const species=(v:string)=>({cat:"feline",dog:"canine"}[norm(v)]??norm(v));
+const species=(v:string)=>(norm(v)==="cat"?"feline":norm(v)==="dog"?"canine":norm(v));
 function date(v:string){const d=new Date(v);return Number.isNaN(d.valueOf())?null:d.toISOString().slice(0,10);}
 export function compareInboxIdentity(document:Identity,pet:Identity){
  const conflicts:string[]=[];const matches:string[]=[];const missing:string[]=[];
