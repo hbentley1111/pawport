@@ -1,5 +1,5 @@
 # Windows PowerShell 5.1. Offline fictional sample only, never a quarantine reader.
-param([Parameter(Mandatory=$true)][string]$Path)
+param([Parameter(Mandatory=$true)][string]$Path,[ValidateSet("Png","Jpeg")][string]$Format="Png")
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $null=[Windows.Media.Ocr.OcrEngine,Windows.Foundation,ContentType=WindowsRuntime]
@@ -69,6 +69,8 @@ try {
    try{
      $options=[Windows.Data.Pdf.PdfPageRenderOptions]::new()
      $options.DestinationWidth=1800
+     $null=[Windows.Graphics.Imaging.BitmapEncoder,Windows.Graphics.Imaging,ContentType=WindowsRuntime]
+     $options.BitmapEncoderId=if($Format -eq "Png"){[Windows.Graphics.Imaging.BitmapEncoder]::PngEncoderId}else{[Windows.Graphics.Imaging.BitmapEncoder]::JpegEncoderId}
      Wait-FixtureOperation ($page.RenderToStreamAsync($image,$options)) $null
      Read-FixtureImage $image $engine ($i+1)
    } finally {$page.Dispose();$image.Dispose()}
@@ -76,5 +78,5 @@ try {
  if($pages.Count -ne 1 -or $pages[0].text -notmatch '(?m)^Rabies 2026-12-16 2027-12-16\r?$' -or
     $pages[0].text -notmatch '(?m)^FVRCP 2026-12-16 2027-12-16\r?$' -or
     $pages[0].text -notmatch '(?m)^Patient: Luna\r?$'){throw 'Fixture recognition mismatch'}
- [PSCustomObject]@{sourceId=$id;engine='Windows.Media.Ocr';pages=$pages} | ConvertTo-Json -Depth 6
+ [PSCustomObject]@{sourceId=$id;engine='Windows.Media.Ocr';format=$Format;pages=$pages} | ConvertTo-Json -Depth 6
 } finally {$stream.Dispose();$memory.Dispose()}
