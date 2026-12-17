@@ -8,13 +8,13 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       <section className="ep-entry-hero">
         <Brand />
         <div className="ep-entry-copy">
-          <p className="ep-kicker">THE GOOD LIFE, TOGETHER.</p>
+          <p className="ep-kicker">YOUR PET’S LIFE. CONNECTED.</p>
           <h1>More life.<br />More love.<br /><span>Less worry.</span></h1>
-          <p>One beautiful place for every chapter of your pet’s life.</p>
+          <p>Less paperwork. More paw prints.</p>
         </div>
         <div className="ep-entry-features">
           <span><HeartPulse size={19} /> Health history</span>
-          <span><QrCode size={19} /> Digital passport</span>
+          <span><QrCode size={19} /> Digital Health ID</span>
           <span><CalendarDays size={19} /> Everyday care</span>
         </div>
       </section>

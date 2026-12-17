@@ -36,7 +36,7 @@ export default async function Onboarding() {
         </h1>
         <p className="muted">
           {h
-            ? "A few details, and their passport is ready."
+            ? "Add your pet’s details to create their Health ID."
             : "Start with a name for your household. Only you can access it."}
         </p>
         {h ? <PetForm /> : <HouseholdForm />}

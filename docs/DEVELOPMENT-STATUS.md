@@ -15,3 +15,7 @@
 ## Still open
 - General parsing and OCR, malware isolation and signature freshness, privacy review, identity discrepancy resolution, durable review drafts, transactional clinical import, and downstream reminders.
 - Continue vet requests, provider and marketplace workflows, Graph synchronization, notifications, Health ID sharing, insurance, visual QA, security and performance testing, subscription preparation and release review. Feature presence is not verification. No release clearance.
+
+## Subsequent checks
+- 3838a4f reached READY after typecheck, lint and 405 passing tests with four skipped. Signed-out requests to the protected Luna route on the prior preview returned a login redirect without clinical details. Browser screenshots blocked by Vercel sign-in.
+- The next change adds an unsent Luna-only clinic request preview. There is no transport, persistence, or provider access. The scan receipt precondition helper uses a provisional 24-hour signature freshness limit and three attempts. It cannot grant access, validate PDF structure or perform scanning. Tests only use simulated receipts. All 16 local Node checks passed, including request and receipt checks.
