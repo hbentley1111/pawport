@@ -32,12 +32,12 @@ export function Visits({rows,tab}:{rows:Visit[]|null;tab:number}){
  }
  const list=tab===2?rows.filter(v=>[v.client,v.pet,v.service,v.location].join(" ").toLowerCase().includes(query.trim().toLowerCase())):tab===1?[...next,...rows.filter(v=>v.past).reverse()]:[];
  return <section className="st-card">
- <h2>{tab===2?"Customer directory":tab===1?"Confirmed visits":"Smart Openings history"}</h2>
+ <h2>{tab===2?"Customer directory":tab===1?"Confirmed visits":"All booking history"}</h2>
  <div className="st-metrics">{[[clients.size,"Customers"],[current+"/"+next.length,"Certificates checked"],[paid.length,"Paid visits"],[usd(total),"Recorded sales"]].map(([value,label])=><div key={label}><strong>{value}</strong><p>{label}</p></div>)}</div>
  {tab===3&&<><p>Full discounted price of visits marked completed and paid, grouped by visit month. No payments are processed here.</p>
  {Array.from(months).map(([m,value])=><div key={m}><p>{m} · {usd(value)}</p><meter style={{width:"100%",height:22}} max={Math.max(1,...months.values())} value={value}/></div>)}</>}
  {tab===2&&<><p>References are unique to each location. Search by customer, pet reference or service.</p><input type="search" aria-label="Search confirmed visits" placeholder="Search confirmed visits" value={query} onChange={e=>setQuery(e.target.value)}/></>}
- {!rows.length?<p>Confirmed Smart Openings will appear here.</p>:tab===2&&!list.length?<p>No matching visits.</p>:null}
+ {!rows.length?<p>Confirmed appointments will appear here.</p>:tab===2&&!list.length?<p>No matching visits.</p>:null}
  {list.map(v=><article key={v.id} className="st-row"><div><strong>{v.service} · {usd(v.price)}</strong><p>{v.location} · {slotLabel(v.starts)}</p><p>Customer {v.client} · Pet {v.pet}</p>
  <p>{v.checked?"Certificate checked":v.seen?"Request acknowledged":v.requested?"Certificate requested":"Certificate unchecked"}</p></div>
  {v.paid?<b>Completed and paid</b>:v.past?<details><summary>Record payment</summary><p>Only after the visit is complete and {usd(v.price)} was paid in full. This entry is final.</p><Update id={v.id} op="paid" label="Confirm completed and paid"/></details>:v.checked?null:v.requested?<details><summary>Verify certificate</summary><p>Check the rabies certificate and its validity for this appointment first.</p><Update id={v.id} op="check" label="I checked the certificate"/></details>:<Update id={v.id} op="request" label="Request rabies certificate"/>}

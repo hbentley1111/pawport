@@ -6,6 +6,7 @@ import {changeBooking} from "@/app/openings/linked-actions";
 export function OpeningSchedule({sites,offers,failed,times,request,notice}:{sites:Site[];offers:Offer[];failed?:boolean;times:string[];request?:string;notice?:string}){
  return <section className="op-shell op-provider">
  <Link className="document-link" href={request?providerPath:"/provider/dashboard"}>← {request?"All openings":"Business dashboard"}</Link>
+ {!request&&<Link className="op-back" href="/provider/dashboard?analytics=openings">Smart Openings analytics →</Link>}
  <header className="op-heading"><p className="eyebrow">PROVIDER <span>Demo</span></p><h1>{request?"Review appointment":"Smart Openings"}</h1>
  <div>Publish a time or respond to a request. No real bookings.</div></header>
  <BookingNotice code={notice}/>

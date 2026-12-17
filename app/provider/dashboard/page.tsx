@@ -6,7 +6,9 @@ import { providerDashboard } from "@/lib/provider-dashboard/data";
 import {ProviderFrame} from "@/components/provider-dashboard/frame";
 import { ProviderDashboard } from "@/components/provider-dashboard/dashboard";
 export const dynamic = "force-dynamic";
-export default async function Dashboard() {
+export default async function Dashboard({searchParams}:{searchParams:Promise<{analytics?:string}>}) {
+  const {analytics}=await searchParams;
+  const channel=analytics==="marketing"||analytics==="openings"?analytics:"combined";
   const { db } = await ownerSession();
   const organizations = await providerDashboard(db);
   const ecosystemCounts = Object.fromEntries(
@@ -25,6 +27,6 @@ export default async function Dashboard() {
   const management=organizations?<ProviderDashboard organizations={organizations} ecosystemCounts={ecosystemCounts}/>:<p role="status">Business dashboard is temporarily unavailable.</p>;
   if(!business||!linkedDemo)return <ProviderFrame>{management}</ProviderFrame>;
   const {data,error}=await db.rpc("linked_demo_list",{p_view:"provider",p_request:null});
-  const history=await db.rpc("demo_visit_log",{p_action:"schedule"});
-  return <ProviderFrame><MarketRefresh delay={30000} repeat/><Studio visits={history.error?null:history.data} name={organizations?.length===1?business.name:"All accessible businesses"} offers={error?null:(data??[]) as Offer[]}>{management}</Studio></ProviderFrame>;
+  const [history,report]=await Promise.all([db.rpc("demo_visit_log",{p_action:"schedule"}),db.rpc("provider_channel_report")]);
+  return <ProviderFrame><MarketRefresh delay={30000} repeat/><Studio key={analytics??"overview"} report={report.error?null:report.data} initial={analytics?3:0} channel={channel} visits={history.error?null:history.data} name={organizations?.length===1?business.name:"All accessible businesses"} offers={error?null:(data??[]) as Offer[]}>{management}</Studio></ProviderFrame>;
 }

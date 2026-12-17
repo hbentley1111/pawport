@@ -1,4 +1,6 @@
 "use client";
+import {Analytics} from "./analytics";
+import type {Channel,Row} from "@/lib/channel-report";
 import {Visits,type Visit} from "./visits";
 import {useState,type ReactNode} from "react";
 import Link from "next/link";
@@ -18,7 +20,7 @@ const fees=[8500,6000,2500,9000];
 const money=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:0}).format(n/100);
 const tabs=["Overview","Calendar","Customers","Analytics","Business"];
 const icons=[LayoutDashboard,CalendarDays,Users,ChartColumn,Settings];
-export function Studio({name,offers,children,initial=0,visits}:{visits?:Visit[]|null;name:string;offers:Offer[]|null;children:ReactNode;initial?:number}){
+export function Studio({name,offers,children,initial=0,visits,report,channel="combined"}:{report?:Row[]|null;channel?:Channel;visits?:Visit[]|null;name:string;offers:Offer[]|null;children:ReactNode;initial?:number}){
  const [samples,setSamples]=useState(visits===undefined||visits?.length===0);
  const [tab,setTab]=useState(initial);
  const [day,setDay]=useState(0);
@@ -51,16 +53,17 @@ export function Studio({name,offers,children,initial=0,visits}:{visits?:Visit[]|
  <nav aria-label="Provider workspace">{tabs.map((label,i)=>{const Icon=icons[i];return <button key={label} aria-pressed={tab===i} onClick={()=>{setTab(i);setFilter("")}}><Icon size={18}/>{label}</button>})}</nav>
  {tab===4?children:<>
  <div className="st-heading"><div><p className="st-tag">PROVIDER · {tabs[tab]}</p><h1>{name}</h1></div><div className="st-actions"><Link className="st-primary" href="/provider/marketing">Marketing <ArrowUpRight size={17}/></Link><Link className="st-primary" href="/provider/openings">Smart Openings <ArrowUpRight size={17}/></Link></div></div>
- {(tab===0||tab===1||tab===3)&&<article className="st-card st-live"><h2>Smart Openings · Connected demo accounts</h2>
+ {tab===3?<Analytics rows={report} initial={channel}/>:<>
+ {(tab===0||tab===1)&&<article className="st-card st-live"><h2>All bookings · Connected demo accounts</h2>
  {offers===null?<p>Schedule unavailable. Try again shortly.</p>:<>
  <div className="st-metrics">{[[offers.filter(o=>o.state==="open").length,"Open slots"],[pending.length,"Pending requests"],[bookings.length,"Confirmed"],[money(total),"Upcoming booking value"]].map(([v,k])=><div key={k}><strong>{v}</strong><p>{k}</p></div>)}</div>
- {tab===3&&<p>Upcoming value includes discounts on confirmed openings. It excludes pending requests and does not represent collected revenue.</p>}
+
  {(tab===1?offers:[...pending,...bookings].slice(0,2)).map(o=><Link className="st-row" key={o.id} href={o.state==="pending"&&o.request?"/provider/openings?request="+o.request:"/provider/openings"}><span>{o.service} · {slotLabel(o.starts)}</span><b>{o.state==="pending"?"Review request":o.state}</b></Link>)}
  </>}</article>}
  {visits!==undefined&&<><Visits rows={visits} tab={tab}/><button aria-expanded={samples} onClick={()=>setSamples(!samples)}>{samples?"Hide sample data":"Explore sample data"}</button></>}
  {samples&&<>
  <p className="st-caption">Sample data below · Changes reset on reload. No messages are sent.</p>
- {(tab===0||tab===3)&&<div className="st-grid">{chart}{compliance}</div>}
+ {(tab===0)&&<div className="st-grid">{chart}{compliance}</div>}
  {(tab===0||tab===1)&&<article className="st-card">
  <div className="st-line"><h2>Appointment schedule</h2><select value={day} aria-label="Sample day" onChange={e=>setDay(+e.target.value)}><option value="0">Today · ET</option><option value="1">Tomorrow · ET</option></select></div>
  {rows.map((i,j)=>{const id=day*4+i;const open=cancelled.includes(id);return <div className="st-row" key={i}><time>{days[day][j]}</time>
@@ -76,6 +79,7 @@ export function Studio({name,offers,children,initial=0,visits}:{visits?:Visit[]|
  {records[i]!=="Current"&&<button onClick={()=>setRecords(records.map((r,j)=>i===j?r==="Requested"?"Current":"Requested":r))}>{records[i]==="Requested"?"Simulate verified record":"Simulate record request"}</button>}
  </article>)}</div>
  {!people.some(x=>x.slice(0,2).join(" ").toLowerCase().includes(filter.trim().toLowerCase()))&&<p>No matches. Try a different name.</p>}</>}
+ </>}
  </>}
  </>}
  </div>;
