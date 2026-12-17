@@ -1,3 +1,4 @@
+import {sendBookingTest} from "@/app/provider/openings/mail";
 import Link from "next/link";
 import {ownerSession} from "@/lib/pet-data";
 import {discountedCents} from "@/lib/private-market";
@@ -5,6 +6,9 @@ import {linkedDemo,ownerPath,providerPath,slotLabel,type Offer} from "@/lib/link
 import {changeBooking} from "@/app/openings/linked-actions";
 const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
 const messages=new Map([
+ ["disabled","Test delivery is off. A preview-only sender and sending key are required."],
+ ["mailFailed","Email acceptance could not be confirmed. The appointment has not changed."],
+ ["accepted","The email service accepted this test message. Delivery is unconfirmed."],
  ["invalid","Check the date, price and selection."],["busy","That spot is already taken or listed."],
  ["held","Your spot is on hold. Watch Notifications for a response."],["published","Opening published to the demo marketplace."],
  ["confirmed","Confirmed. The owner can see the appointment on their calendar."],["declined","Declined. The opening is available again."],
@@ -33,9 +37,10 @@ export function ResponseButtons({request}:{request:string}){
 export function ProviderReview({offer}:{offer:Offer}){
  if(offer.state!=="pending"||!offer.request)return <strong>{offer.state==="confirmed"?"Confirmed":"Available"}</strong>;
  return <><ResponseButtons request={offer.request}/>
- <details><summary>Preview provider email · not sent</summary>
+ <details><summary>Preview provider email</summary>
  <p>An owner requested {offer.service} for {slotLabel(offer.starts)}. Sign in with your authorized business account to respond.</p>
  <Link className="button secondary" prefetch={false} href={providerPath+"?request="+offer.request}>Review request</Link>
+ <form action={sendBookingTest}><input type="hidden" name="request" value={offer.request}/><button className="button secondary">Send to configured test inbox</button></form>
  </details></>;
 }
 export async function BookingUpdates({calendar=false,pet="",unread=false}:{calendar?:boolean;pet?:string;unread?:boolean}){

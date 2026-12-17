@@ -45,3 +45,8 @@
 - scripts/test-linked-bookings.sql passed in rolled-back transactions before and after migration using two distinct development account identities. Covered publish, ZIP scope, pet ownership, duplicate claim, owner self-confirmation denial, stranger denial, decline, re-claim, stale attempt, confirmation, replay denial, owner calendar and unread state. No generated appointment retained.
 - Provider dashboard → Smart Openings → publish. Separate owner → Openings → Nearby appointments → 28027 → claim. Provider → review and decide. Owner → Notifications and Care calendar. Separate practice schedule, no medical or live calendar write. Existing single-user practice remains.
 - Exact ZIP only, account-scoped review links and unsent previews. No delivery recipient has been approved for booking emails. Multi-session races, authenticated browser rendering, live email delivery, and real booking remain unverified.
+
+## Delivery controls
+- Linked preview 9a7f551 READY, 421 passed, 4 skipped, typecheck and lint passed. Additional rollback checks covered expiration, direct denial, and cross-account unread isolation. No sample claims left behind.
+- Optional explicit provider test action only. EVERPAW_BOOKING_TEST_TO is an encrypted preview branch variable. EVERPAW_BOOKING_TEST_FROM and EVERPAW_BOOKING_RESEND_KEY must be configured in Vercel for the everpaw-mobile preview only. Use a verified sender and a development sending-only key. No production credentials. Email tests use mock responses. No actual email was sent.
+- The test link points to the protected provider page, requires fresh scheduling permission, and never confirms on GET. Only the fixed test inbox is accepted. Idempotency is scoped to the short-lived request. Provider delivery is not automatic.

@@ -26,6 +26,18 @@ begin
  if public.linked_demo_change('decline',attempt)<>'unavailable' or public.linked_demo_list('provider',null,attempt)<>'[]'::jsonb then raise exception 'Foreign response'; end if;
  perform set_config('request.jwt.claim.sub',employee::text,true);
  if jsonb_array_length(public.linked_demo_list('provider',null,attempt))<>1 or public.linked_demo_list('provider',null,attempt)::text like '%'||pet::text||'%' then raise exception 'Provider visibility'; end if;
+ reset role;
+ update everpaw_rehearsal.requests set expires=clock_timestamp()-interval '1 second' where id=attempt;
+ set local role authenticated;
+ if public.linked_demo_change('confirm',attempt)<>'unavailable' then raise exception 'Expired acceptance'; end if;
+ perform set_config('request.jwt.claim.sub',owner_uid::text,true);
+ if public.linked_demo_change('claim',opening,pet)<>'held' then raise exception 'Expiry reopen'; end if;
+ select (value->>'request')::uuid into strict attempt from jsonb_array_elements(public.linked_demo_list('owner','28027')) where value->>'id'=opening::text;
+ perform set_config('request.jwt.claim.sub',employee::text,true);
+ begin
+   perform 1 from everpaw_rehearsal.requests;
+   raise exception 'Direct access permitted';
+ exception when insufficient_privilege then null; end;
  if public.linked_demo_change('decline',attempt)<>'declined' then raise exception 'Decline'; end if;
  old_attempt:=attempt;
  perform set_config('request.jwt.claim.sub',owner_uid::text,true);
@@ -38,6 +50,11 @@ begin
  perform set_config('request.jwt.claim.sub',owner_uid::text,true);
  if not public.linked_demo_list('calendar') @> jsonb_build_array(jsonb_build_object('request',attempt,'state','confirmed')) then raise exception 'Calendar'; end if;
  if not public.linked_demo_list('updates') @> jsonb_build_array(jsonb_build_object('request',attempt,'seen',false)) then raise exception 'Notification'; end if;
+ perform set_config('request.jwt.claim.sub',employee::text,true);
+ if public.linked_demo_list('updates') @> jsonb_build_array(jsonb_build_object('request',attempt)) then raise exception 'Provider notification leak'; end if;
+ perform public.linked_demo_change('read',attempt);
+ perform set_config('request.jwt.claim.sub',owner_uid::text,true);
+ if not public.linked_demo_list('updates') @> jsonb_build_array(jsonb_build_object('request',attempt,'seen',false)) then raise exception 'Wrong account marked as read'; end if;
  perform public.linked_demo_change('read',attempt);
  if not public.linked_demo_list('updates') @> jsonb_build_array(jsonb_build_object('request',attempt,'seen',true)) then raise exception 'Read'; end if;
  reset role;

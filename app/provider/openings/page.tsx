@@ -23,7 +23,7 @@ export default async function ProviderOpenings({searchParams}:{searchParams:Prom
  return <ServicesShell><main className="care-page ep-inbox">
  <Link className="document-link" href={request?providerPath:"/provider/dashboard"}>← {request?"All openings":"Business dashboard"}</Link>
  <header><p className="eyebrow">PROVIDER · PRIVATE DEMO</p><h1>{request?"Review appointment":"Smart Openings"}</h1>
- <p>Only authorized location staff can respond. No external messages or real bookings.</p></header>
+ <p>Only authorized location staff can respond. No real bookings. Test emails require an explicit send to the configured inbox.</p></header>
  <BookingNotice code={notice}/>
  {failed?<p role="alert">Couldn’t load your schedule.</p>:!sites.length?<p>This account has no enrolled scheduling location.</p>:<>
  <MarketRefresh delay={30000}/>
