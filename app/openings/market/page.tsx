@@ -1,3 +1,5 @@
+import Link from "next/link";
+import {responsePath} from "@/lib/demo-response";
 import {ownerSession} from "@/lib/pet-data";
 import {AppFrame} from "@/components/app-frame";
 import {MarketRefresh} from "@/components/market-refresh";
@@ -49,13 +51,13 @@ export default async function Market({searchParams}:{searchParams:Promise<{notic
   "use server";
   guard();
   const {db}=await ownerSession();
-  const action=z.enum(["hold","confirm","decline"]).safeParse(form.get("action"));
+  const action=z.literal("hold").safeParse(form.get("action"));
   const opening=z.uuid().safeParse(form.get("opening"));
-  const key=z.uuid().safeParse(form.get(form.get("action")==="hold"?"pet":"attempt"));
+  const key=z.uuid().safeParse(form.get("pet"));
   if(!action.success||!opening.success||!key.success)redirect(path+"?notice=unavailable");
   const result=await db.rpc("market_demo_action",{
     p_opening:opening.data,p_action:action.data,
-    p_pet:action.data==="hold"?key.data:null,p_attempt:action.data==="hold"?null:key.data
+    p_pet:key.data,p_attempt:null
   });
   revalidatePath(path);
   if(!result.error&&["confirmed","held"].includes(result.data))redirect(path);
@@ -85,12 +87,15 @@ export default async function Market({searchParams}:{searchParams:Promise<{notic
       <p className="muted">Held for up to 10 minutes while awaiting confirmation.</p>
     </form>:<p>Add a pet to try a booking.</p>):state==="confirmed"?<strong>Demo confirmed · {p.data?.find(pet=>pet.id===claim?.pet_id)?.name}</strong>:state==="held"&&claim?
     <section><strong>Reserved for {p.data?.find(pet=>pet.id===claim.pet_id)?.name} until {date.format(until)} ET</strong>
-     <form action={act} style={{display:"flex",flexWrap:"wrap",gap:10}}>
-      <input type="hidden" name="opening" value={slot.id}/><input type="hidden" name="attempt" value={claim.attempt_id}/>
-      <p style={{width:"100%"}}>Simulate the provider’s response</p>
-      <button className="button" name="action" value="confirm">Confirm</button>
-      <button className="button secondary" name="action" value="decline">Decline</button>
-     </form>
+     <details className="routine-card">
+      <summary>Preview provider email</summary>
+      <p className="eyebrow">EMAIL PREVIEW · NOT SENT</p>
+      <h3>Can you take this appointment?</h3>
+      <p>{slot.provider}, a pet owner requested {slot.service} for {date.format(new Date(slot.starts_at))} ET.</p>
+      <p>Please respond before {date.format(until)} ET. Opening this link won’t change the reservation.</p>
+      <Link prefetch={false} className="button" href={responsePath(claim.attempt_id)}>Review appointment</Link>
+      <p className="muted">This practice link only works in your signed-in demo account.</p>
+     </details>
     </section>:<p>Unavailable</p>}
    </article>)}
  </main></AppFrame>;
