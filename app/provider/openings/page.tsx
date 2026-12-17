@@ -21,5 +21,5 @@ export default async function ProviderOpenings({searchParams}:{searchParams:Prom
  const {request,notice}=await searchParams;
  if(request!==undefined&&!z.uuid().safeParse(request).success)notFound();
  const {sites,offers,failed,times}=await snapshot(request);
- return <ServicesShell><MarketRefresh delay={30000}/><OpeningSchedule {...{sites,offers,failed,times,request,notice}}/></ServicesShell>;
+ return <ServicesShell><MarketRefresh delay={30000} repeat/><OpeningSchedule {...{sites,offers,failed,times,request,notice}}/></ServicesShell>;
 }

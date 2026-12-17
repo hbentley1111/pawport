@@ -4620,3 +4620,6 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
  .op-shell .button{width:100%}
  .op-shell .op-note{font-size:13px}
 }
+
+.op-shell .op-location{display:grid;gap:6px;font-size:14px;font-weight:600;color:#b9cadc;min-width:0}
+.op-shell .op-location span{display:flex;align-items:center;min-height:48px;font-size:16px;color:#eaf2ff;font-weight:400;overflow-wrap:anywhere}

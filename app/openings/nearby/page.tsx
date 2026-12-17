@@ -21,5 +21,5 @@ export default async function Nearby({searchParams}:{searchParams:Promise<{zip?:
  const offers=((slots?.data??[]) as Offer[]).filter(o=>category==="All"||categoryOf(o.service)===category)
  .map(o=>({...o,distance:miles(zip,o.zip)??Infinity})).filter(o=>o.distance<=radius)
  .sort((a,b)=>a.distance-b.distance||Date.parse(a.starts)-Date.parse(b.starts));
- return <AppFrame><MarketRefresh delay={30000}/><NearbyPanel zip={zip} radius={radius} category={category} notice={q.notice} watch={watch} offers={offers} pets={pets.data??[]} valid={valid} failed={!!(areas.error||saved.error||pets.error||slots?.error)}/></AppFrame>;
+ return <AppFrame><MarketRefresh delay={30000} repeat/><NearbyPanel zip={zip} radius={radius} category={category} notice={q.notice} watch={watch} offers={offers} pets={pets.data??[]} valid={valid} failed={!!(areas.error||saved.error||pets.error||slots?.error)}/></AppFrame>;
 }

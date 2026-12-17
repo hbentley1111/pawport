@@ -13,7 +13,7 @@ export function OpeningSchedule({sites,offers,failed,times,request,notice}:{site
  {!request&&<section className="op-panel"><h2>Fill a cancellation</h2>
  <form action={changeBooking} className="op-publish">
  <input type="hidden" name="action" value="publish"/>
- <label>Location<select name="id" required>{sites.map(s=><option key={s.id} value={s.id}>{s.provider} · {s.zip}</option>)}</select></label>
+ {sites.length===1?<div className="op-location">Location<input type="hidden" name="id" value={sites[0].id}/><span>{sites[0].provider} · {sites[0].zip}</span></div>:<label>Location<select name="id" required>{sites.map(s=><option key={s.id} value={s.id}>{s.provider} · {s.zip}</option>)}</select></label>}
  <label>Service<select name="service"><option>Grooming</option><option>Nail trim</option><option>Bath</option><option>Veterinary care</option><option>Boarding</option></select></label>
  <label>Start time · Eastern<select name="starts" required defaultValue=""><option disabled value="">Choose a time</option>{times.map(t=><option value={t} key={t}>{slotLabel(t)}</option>)}</select></label>
  <label>Original price in USD<input name="price" required type="number" min="0.01" max="1000" step="0.01" defaultValue="85"/></label>

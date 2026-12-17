@@ -1,4 +1,10 @@
-# EverPaw development status • 2026-12-16 ET
+# EverPaw development status • 2026-12-17 ET
+
+Smart Openings demo on everpaw-mobile only. Search /openings/nearby from ZIP 28027. One opt-in alert per owner matches new openings by service and approximate ZIP center radius. Alerts appear in-app. /provider/openings supports publishing and cancellation. Confirmed future bookings support a one-time calendar download. Imported events do not sync.
+
+Development rollback checks covered matching and nonmatching ZIPs, grouping, opt-out, seen state, cancellation and republication. Edge static preview checks covered login and both openings layouts from 320 to 1920 pixels. Physical devices and signed-in browser workflows remain unverified.
+
+## Earlier EverPaw development status • 2026-12-16 ET
 
 ## Verified
 - Initial branch 1ef96d6 built, but the first full test run (c68f60b) had 359 passing, eight failing and four skipped. The first JSX revision failed compilation. The corrected 0c2724c passed types and lint with 388 passing, one failure and four skipped.
