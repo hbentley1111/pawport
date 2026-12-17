@@ -19,3 +19,8 @@
 ## Subsequent checks
 - 3838a4f reached READY after typecheck, lint and 405 passing tests with four skipped. Signed-out requests to the protected Luna route on the prior preview returned a login redirect without clinical details. Browser screenshots blocked by Vercel sign-in.
 - The next change adds an unsent Luna-only clinic request preview. There is no transport, persistence, or provider access. The scan receipt precondition helper uses a provisional 24-hour signature freshness limit and three attempts. It cannot grant access, validate PDF structure or perform scanning. Tests only use simulated receipts. All 16 local Node checks passed, including request and receipt checks.
+
+## Offline PDF reader and practice import
+- c7a17fc preview READY with 409 passing and 4 skipped. The first offline reader build 1064c68 stopped at TypeScript due to the missing NODE_ENV in its isolated child process. Set it explicitly to test.
+- Development migration 20261217024449 adds an isolated practice schema and owner-only operation. Rolled-back test exercised the owner confirmation requirement, foreign user denial, private table denial and replay. Two submissions produced one simulated import and two due dates. No official clinical records, trust badges, attachments or notifications are involved. Edited values outside the two known fictional rows require review.
+- The PDF worker is an offline test harness. Its separate process limits runtime and heap but is not a security sandbox. Keep it disconnected from incoming documents. OCR and real scanning remain pending.

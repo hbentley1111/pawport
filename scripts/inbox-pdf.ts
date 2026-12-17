@@ -11,7 +11,7 @@ function processPdf(data:Buffer,timeout:number):Promise<Outcome>{
  return new Promise(done=>{
   const child=execFile(process.execPath,["--max-old-space-size=128",resolve("scripts/inbox-pdf-worker.mjs")],{
     timeout, killSignal:"SIGKILL", maxBuffer:4000000, windowsHide:true,
-    env:{LANG:"C",SYSTEMROOT:process.env.SYSTEMROOT}
+    env:{NODE_ENV:"test",LANG:"C",SYSTEMROOT:process.env.SYSTEMROOT}
   },(error,stdout)=>{
     if(error)return done({error:error.killed?"timeout":"worker_failure"});
     try{
