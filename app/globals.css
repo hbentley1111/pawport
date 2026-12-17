@@ -4631,3 +4631,34 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
 @media(max-width:400px){
  .owner-app .quick-access-card{flex-direction:column;gap:6px}
 }
+
+/* Business pages can render without the pet-owner navigation wrapper. */
+.ep-services .button.secondary,
+.provider-actions .button.secondary,
+.business-panel .button.secondary {
+  background:#172e46;
+  color:#8aeaff;
+  border:1px solid #487693;
+  border-radius:10px;
+  min-height:44px;
+  font-size:14px;
+  font-weight:600;
+  white-space:normal;
+  text-align:center;
+  overflow-wrap:anywhere;
+  max-width:100%;
+  box-sizing:border-box;
+}
+:is(.ep-services,.provider-actions,.business-panel) .button.secondary:hover {
+  background:#214563;
+  color:#fff;
+  border-color:#70ddf8;
+}
+:is(.ep-services,.provider-actions,.business-panel) .button.secondary:focus-visible {
+  outline:3px solid #67e8f9;
+  outline-offset:3px;
+}
+@media(max-width:540px){
+  .provider-actions {gap:10px}
+  .provider-actions .button.secondary {width:100%;justify-content:center}
+}
