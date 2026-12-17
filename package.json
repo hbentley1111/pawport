@@ -8,10 +8,11 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test:pdf": "tsx --test tests/inbox-pdf.test.ts",
     "test": "tsx --test tests/*.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prebuild": "node -e \"if(process.env.VERCEL_GIT_COMMIT_REF==='everpaw-mobile')require('node:child_process').execSync('npm run typecheck && npm run lint && npm test',{stdio:'inherit'})\""
+    "prebuild": "node -e \"if(process.env.VERCEL_GIT_COMMIT_REF==='everpaw-mobile')require('node:child_process').execSync('npm run test:pdf && npm run typecheck && npm run lint && npm test',{stdio:'inherit'})\""
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",

@@ -13,11 +13,13 @@ function processPdf(data:Buffer,timeout:number):Promise<Outcome>{
     timeout, killSignal:"SIGKILL", maxBuffer:4000000, windowsHide:true,
     env:{NODE_ENV:"test",LANG:"C",SYSTEMROOT:process.env.SYSTEMROOT}
   },(error,stdout)=>{
+    if(error && !error.killed)console.error("PDF process exited",error.code,error.signal);
     if(error)return done({error:error.killed?"timeout":"worker_failure"});
     try{
       const result=JSON.parse(stdout);
+      if(result.reason) console.error("PDF worker error category",result.reason);
       if(result.error||Array.isArray(result.pages))return done(result);
-    }catch{/* Reject unexpected worker output without logging document data. */}
+    }catch{console.error("Unexpected PDF worker output format");}
     done({error:"worker_failure"});
   });
   child.stdin?.on("error",()=>{}).end(data);
