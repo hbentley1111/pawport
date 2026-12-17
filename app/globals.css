@@ -4623,3 +4623,11 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
 
 .op-shell .op-location{display:grid;gap:6px;font-size:14px;font-weight:600;color:#b9cadc;min-width:0}
 .op-shell .op-location span{display:flex;align-items:center;min-height:48px;font-size:16px;color:#eaf2ff;font-weight:400;overflow-wrap:anywhere}
+
+.owner-app .household-quick-access h2,.owner-app .quick-access-card strong{color:#eaf2ff;font-size:14px}
+.owner-app .quick-access-card small{color:#bfcee0;font-size:13px}
+.owner-app .quick-access-card svg{color:#68e4ff}
+.owner-app .quick-access-card:focus-visible{outline-color:#68e4ff}
+@media(max-width:400px){
+ .owner-app .quick-access-card{flex-direction:column;gap:6px}
+}
