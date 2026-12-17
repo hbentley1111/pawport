@@ -1,0 +1,10 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {compareInboxIdentity} from "../lib/inbox-identity";
+const doc={name:"Luna",species:"Feline",breed:"Domestic Shorthair",birthDate:"August 20, 2023",microchip:null};
+const pet={...doc,species:"cat",birthDate:"2023-08-20"};
+test("missing chip remains unknown",()=>assert.equal(compareInboxIdentity(doc,pet).status,"unknown"));
+test("matching chip and name match",()=>assert.equal(compareInboxIdentity({...doc,microchip:"123"},{...pet,microchip:"123"}).status,"match"));
+test("name conflict blocks",()=>assert.equal(compareInboxIdentity(doc,{...pet,name:"Bella"}).status,"mismatch"));
+test("date conflict blocks",()=>assert.equal(compareInboxIdentity(doc,{...pet,birthDate:"2022-08-20"}).status,"mismatch"));
+test("chip conflict blocks",()=>assert.equal(compareInboxIdentity({...doc,microchip:"123"},{...pet,microchip:"456"}).status,"mismatch"));
