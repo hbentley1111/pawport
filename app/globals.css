@@ -4698,3 +4698,32 @@ h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
 @media(max-width:700px){
  .ep-profile .ep-profile-care{grid-template-columns:minmax(0,1fr);gap:16px}
 }
+
+/* Keep paired records headings and first cards on the same baselines. */
+.ep-health .health-layout > :is(.health-documents,.health-vaccinations){
+ display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;min-width:0;
+}
+.owner-app .ep-health .health-layout .ep-section-title{
+ display:flex;align-items:center;gap:8px;min-height:30px;margin:0;line-height:1.3;font-size:19px;
+}
+.ep-health .health-documents .ep-section-title svg{color:#71e5cb}
+.ep-health .health-documents .document-library{order:initial;grid-row:auto;margin:0;min-width:0}
+.ep-health .health-vaccinations > .account-card{margin:0}
+.ep-health .health-record .section-heading{align-items:flex-start;flex-wrap:wrap;gap:12px}
+.ep-health .health-record .section-heading h2{margin:0;overflow-wrap:anywhere}
+.ep-health .document-list:empty{display:none}
+.ep-health .document-library input[type=file]{color:#ecf4ff;height:auto;max-width:100%;min-height:46px}
+.ep-health .document-library input::file-selector-button{background:#1b3954;border:1px solid #487693;color:#a6f2ff;border-radius:7px;padding:8px;margin-right:10px}
+.owner-app :is(.form-stack,.account-card) .field > span{color:#c5d7eb}
+:is(.account-grid,.profile-edit-grid,.business-profile-grid,.provider-records,.opening-grid,.form-grid,.routine-grid,.scheduling-grid,.community-layout) > *,
+:is(.form-stack,.business-form,.form-grid) :is(label,input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+:is(.ep-care,.ep-health,.ep-account,.ep-services,.ep-inbox) :is(.section-heading,.care-heading,.business-heading){flex-wrap:wrap}
+:is(.ep-care,.ep-health,.ep-account,.ep-services,.ep-inbox) :is(.section-heading,.care-heading,.business-heading) > *{min-width:0;overflow-wrap:anywhere}
+@media(min-width:761px){
+ .ep-health .records-container .health-layout{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:clamp(14px,2vw,24px)}
+}
+@media(max-width:760px){
+ .ep-health .records-container .health-layout{grid-template-columns:minmax(0,1fr);gap:22px}
+ .ep-health .health-documents{grid-row:1}
+ .ep-health .health-layout > :is(.health-documents,.health-vaccinations){gap:10px}
+}

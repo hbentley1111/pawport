@@ -1,3 +1,4 @@
+import {RecordColumns} from "@/components/record-columns";
 import {demoReport} from "@/lib/demo-channel-data";
 import {campaignTimes} from "@/lib/promo-times";
 import {Marketing,Deals} from "@/components/promotions";
@@ -22,6 +23,13 @@ export default async function LayoutCheck({searchParams}:{searchParams:Promise<{
  request:null,pet:null,seen:null,expires:null,cents:[8500,11000,7200][i],discount:[10,15,0][i]
  }));
  const {view}=await searchParams;
+ if(view==="documents")return <AppFrame><main className="setup-page records-page ep-health"><div className="records-container" inert>
+ <details className="ep-trust-details"><summary>How record verification works</summary></details>
+ <RecordColumns petId="fictional" count={3} documents={null}>{["FVRCP","Rabies","FeLV"].map(v=>
+ <article className="health-record account-card" key={v}><div className="section-heading"><h2>{v}</h2><span>Unverified · Owner entered</span></div>
+ <p className="muted">Recorded clinic: Demo Animal Wellness Center</p><div className="record-dates"><span>Administered<strong>Jun 19, 2026</strong></span><span>Next due<strong>Jun 19, 2027</strong></span></div>
+ <p className="fine-print">Source: Owner entry</p><details className="record-disclosure"><summary>Request clinic verification</summary></details></article>)}</RecordColumns>
+ </div></main></AppFrame>;
  const times=await campaignTimes();
  if(view==="marketing")return <ProviderFrame preview><div inert><Marketing sites={[site]} times={times} stats={[{campaign:"holiday",title:"Holiday grooming special",service:"Grooming",discount:20,radius:50,audience:"nearby",slots:3,available:1,holds:0,bookings:2,redeemed:1,sales:6800}]}/></div></ProviderFrame>;
  if(view==="deals")return <AppFrame><div inert><Deals offers={offers.map((o,i)=>({...o,starts:times[4+i],discount:[20,15,10][i],site:o.id,campaign:o.id,radius:50,audience:"nearby",past:false,unread:true,title:["Holiday grooming special","New patient visit","Weekend boarding"][i]}))} pets={[{id:"demo",name:"Cooper"}]} zip="28027" radius={50} pref={{}}/></div></AppFrame>;

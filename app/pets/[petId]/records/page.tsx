@@ -1,12 +1,12 @@
+import {RecordColumns} from "@/components/record-columns";
 import Link from "next/link";
 import { ownedPet } from "@/lib/pet-data";
 import { PetNavigation } from "@/components/pet-navigation";
-import { ArrowLeft, FileHeart, LockKeyhole } from "lucide-react";
+import { ArrowLeft, FileHeart } from "lucide-react";
 import { AppFrame } from "@/components/app-frame";
 import { VaccinationButton } from "@/components/forms";
 import { TrustBadge } from "@/components/trust-badge";
 import {
-  UploadDocument,
   AttachDocument,
   RequestVerification,
   CloseVerification,
@@ -82,12 +82,31 @@ export default async function HealthRecords({
               confirmed the record.
             </p>
           </div></details>
-          <div className="health-layout">
-            <section
-              aria-label="Vaccination records"
-              className="health-vaccinations"
-            >
-              <h2 className="ep-section-title">Vaccinations <span className="count-pill">{v.data?.length ?? 0}</span></h2>
+          <RecordColumns petId={pet.id} count={v.data?.length ?? 0} documents={
+              <div className="document-list">
+                {documents.map((doc) => (
+                  <div key={doc.id} className="document-item">
+                    <strong>{doc.original_name}</strong>
+                    <small>
+                      {(doc.byte_size / 1024).toFixed(0)} KB ·{" "}
+                      {doc.uploaded_at
+                        ? formatDate(doc.uploaded_at)
+                        : "Upload incomplete"}
+                    </small>
+                    {doc.uploaded_at ? (
+                      <a
+                        className="document-link"
+                        href={`/documents/${doc.id}`}
+                      >
+                        View document (download)
+                      </a>
+                    ) : (
+                      <FinishUpload documentId={doc.id} />
+                    )}
+                  </div>
+                ))}
+              </div>
+          }>
               {!v.data?.length && (
                 <div className="account-card empty-state">
                   <FileHeart size={30} />
@@ -167,42 +186,7 @@ export default async function HealthRecords({
                   </article>
                 );
               })}
-            </section>
-            <aside className="document-library account-card">
-              <span className="stat-icon green">
-                <LockKeyhole size={22} />
-              </span>
-              <h2>Documents</h2>
-              <p className="muted">
-                Keep veterinary documents close. Shared Health ID links never
-                include these files.
-              </p>
-              <UploadDocument petId={pet.id} />
-              <div className="document-list">
-                {documents.map((doc) => (
-                  <div key={doc.id} className="document-item">
-                    <strong>{doc.original_name}</strong>
-                    <small>
-                      {(doc.byte_size / 1024).toFixed(0)} KB ·{" "}
-                      {doc.uploaded_at
-                        ? formatDate(doc.uploaded_at)
-                        : "Upload incomplete"}
-                    </small>
-                    {doc.uploaded_at ? (
-                      <a
-                        className="document-link"
-                        href={`/documents/${doc.id}`}
-                      >
-                        View document (download)
-                      </a>
-                    ) : (
-                      <FinishUpload documentId={doc.id} />
-                    )}
-                  </div>
-                ))}
-              </div>
-            </aside>
-          </div>
+            </RecordColumns>
         </div>
       </main>
     </AppFrame>
