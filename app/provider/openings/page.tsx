@@ -7,7 +7,7 @@ import {linkedDemo,availableTimes,type Site,type Offer} from "@/lib/linked-demo"
 
 import {MarketRefresh} from "@/components/market-refresh";
 
-import {ServicesShell} from "@/components/services/shell";
+import {ProviderFrame} from "@/components/provider-dashboard/frame";
 
 export const dynamic="force-dynamic";
 export const metadata={robots:{index:false,follow:false},referrer:"no-referrer" as const};
@@ -21,5 +21,5 @@ export default async function ProviderOpenings({searchParams}:{searchParams:Prom
  const {request,notice}=await searchParams;
  if(request!==undefined&&!z.uuid().safeParse(request).success)notFound();
  const {sites,offers,failed,times}=await snapshot(request);
- return <ServicesShell><MarketRefresh delay={30000} repeat/><OpeningSchedule {...{sites,offers,failed,times,request,notice}}/></ServicesShell>;
+ return <ProviderFrame><MarketRefresh delay={30000} repeat/><OpeningSchedule {...{sites,offers,failed,times,request,notice}}/></ProviderFrame>;
 }

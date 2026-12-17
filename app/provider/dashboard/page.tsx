@@ -1,7 +1,9 @@
-import Link from "next/link";
+import {Studio} from "@/components/provider-dashboard/studio";
+import {linkedDemo,type Offer} from "@/lib/linked-demo";
+import {MarketRefresh} from "@/components/market-refresh";
 import { ownerSession } from "@/lib/pet-data";
 import { providerDashboard } from "@/lib/provider-dashboard/data";
-import { ServicesShell } from "@/components/services/shell";
+import {ProviderFrame} from "@/components/provider-dashboard/frame";
 import { ProviderDashboard } from "@/components/provider-dashboard/dashboard";
 export const dynamic = "force-dynamic";
 export default async function Dashboard() {
@@ -19,21 +21,9 @@ export default async function Dashboard() {
         }),
     ),
   );
-  return (
-    <ServicesShell>
-      {process.env.NEXT_PUBLIC_SUPABASE_URL==="https://pmkqdzbjvotawouzgzjl.supabase.co"&&<Link className="button" href="/provider/openings">Smart Openings · Manage cancellations</Link>}
-      {organizations ? (
-        <ProviderDashboard
-          organizations={organizations}
-          ecosystemCounts={ecosystemCounts}
-        />
-      ) : (
-        <p role="status">Business dashboard is temporarily unavailable.</p>
-      )}
-      <footer className="provider-workspace-links">
-        <Link href="/account">Account & pet-owner workspace</Link>
-        <Link href="/provider">Veterinary verification (separate access)</Link>
-      </footer>
-    </ServicesShell>
-  );
+  const business=organizations?.find(o=>o.status==="active");
+  const management=organizations?<ProviderDashboard organizations={organizations} ecosystemCounts={ecosystemCounts}/>:<p role="status">Business dashboard is temporarily unavailable.</p>;
+  if(!business||!linkedDemo)return <ProviderFrame>{management}</ProviderFrame>;
+  const {data,error}=await db.rpc("linked_demo_list",{p_view:"provider",p_request:null});
+  return <ProviderFrame><MarketRefresh delay={30000} repeat/><Studio name={organizations?.length===1?business.name:"All accessible businesses"} offers={error?null:(data??[]) as Offer[]}>{management}</Studio></ProviderFrame>;
 }

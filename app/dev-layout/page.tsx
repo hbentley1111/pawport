@@ -1,3 +1,5 @@
+import {ProviderFrame} from "@/components/provider-dashboard/frame";
+import {Studio} from "@/components/provider-dashboard/studio";
 import {HouseholdDashboard} from "@/components/household-dashboard";
 import {demoPet,demoVaccinations} from "@/lib/demo";
 import {notFound} from "next/navigation";
@@ -16,6 +18,7 @@ export default async function LayoutCheck({searchParams}:{searchParams:Promise<{
  request:null,pet:null,seen:null,expires:null,cents:[8500,11000,7200][i],discount:[10,15,0][i]
  }));
  const {view}=await searchParams;
+ if(view?.startsWith("studio"))return <ProviderFrame preview><Studio name="Cuts Grooming Studio — Demo" offers={offers.slice(0,1)} initial={["studio","studio-calendar","studio-customers","studio-analytics"].indexOf(view)>0?["studio","studio-calendar","studio-customers","studio-analytics"].indexOf(view):0}><p>Sign in to manage your business.</p></Studio></ProviderFrame>;
  if(view==="pets"||view==="records")return <div inert><HouseholdDashboard household="Miller family" pets={[{...demoPet,name:"Cooper"},{...demoPet,id:"sample-three",name:"Bella",breed:"Labrador Retriever"},{...demoPet,id:"sample-two",name:"Luna",species:"Cat",breed:"Domestic Shorthair"}]} vaccinations={demoVaccinations} recordsMode={view==="records"} showCareSummary={false}/></div>;
  return <AppFrame><div inert>
  {view==="provider"?<div className="services-page ep-services"><OpeningSchedule sites={[site]} offers={offers.slice(0,2).map(o=>({...o,...site}))} times={offers.map(o=>o.starts)}/></div>:
