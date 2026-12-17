@@ -24,7 +24,7 @@ export function Marketing({sites,times,stats,notice}:{sites:Site[];times:string[
  {sites.length?<section className="op-panel"><h2>Create a promotion</h2>
  <form className="op-publish" action={promotion}>
  <label>Campaign name<input name="title" minLength={3} maxLength={70} required placeholder="Holiday grooming special"/></label>
- <label>Location<select name="site">{sites.map(s=><option value={s.id} key={s.id}>{s.provider} · {s.zip}</option>)}</select></label>
+ {sites.length===1?<div className="op-location">Location<input type="hidden" name="site" value={sites[0].id}/><span>{sites[0].provider} · {sites[0].zip}</span></div>:<label>Location<select name="site">{sites.map(s=><option value={s.id} key={s.id}>{s.provider} · {s.zip}</option>)}</select></label>}
  <label>Service<select name="service">{["Grooming","Bath","Nail trim","Boarding","Veterinary care"].map(v=><option key={v}>{v}</option>)}</select></label>
  <label>Standard price ($)<input type="number" name="price" min=".01" max="1000" step=".01" required defaultValue="85"/></label>
  <label>Discount (%)<input name="discount" type="number" min="1" max="100" required defaultValue="20"/></label>
