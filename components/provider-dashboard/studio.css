@@ -43,3 +43,16 @@
 .st-page .st-primary{width:100%;justify-content:center}
 .st-page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
+
+.st-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px}
+.st-actions{display:flex;align-items:center;gap:10px}
+.st-actions .st-primary{white-space:nowrap;justify-content:center}
+@media(max-width:960px){
+ .st-heading{grid-template-columns:minmax(0,1fr);gap:12px}
+ .st-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:410px){
+ .st-page .st-actions .st-primary{gap:5px;padding-inline:6px;font-size:13px}
+ .st-actions svg{display:none}
+}
+@media(max-width:304px){.st-actions{grid-template-columns:minmax(0,1fr)}}
