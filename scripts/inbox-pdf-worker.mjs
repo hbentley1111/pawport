@@ -2,12 +2,15 @@
 import { buffer } from "node:stream/consumers";
 
 
+let stage="stdin";
 async function parse() {
   const data = await buffer(process.stdin);
   if (data.length > 4000000 || !data.subarray(0,5).equals(Buffer.from("%PDF-"))) return {error:"invalid_pdf"};
   if (!data.subarray(-1024).includes("%%EOF")) return {error:"malformed_pdf"};
   if (/\/Encrypt\b/.test(data.toString("latin1"))) return {error:"encrypted_pdf"};
+  stage="dependency";
   const {getDocumentProxy}=await import("unpdf");
+  stage="parse";
   let pdf;
   try {
     pdf = await getDocumentProxy(new Uint8Array(data), {
@@ -33,7 +36,10 @@ async function parse() {
   } catch(error) {
     return {error:error?.name==="PasswordException"?"encrypted_pdf":"malformed_pdf"};
   } finally {
-    if(pdf)await pdf.destroy();
+    // Newer PDF.js versions expose destroy on the loading task instead of the document.
+    stage="cleanup";
+    if(typeof pdf?.destroy==="function") await pdf.destroy();
+    else if(typeof pdf?.loadingTask?.destroy==="function") await pdf.loadingTask.destroy();
   }
 }
 // Keep dependency diagnostics separate from the structured reply.
@@ -43,5 +49,5 @@ try {
  const result=await parse();
  write(JSON.stringify(result));
 } catch(error) {
- write(JSON.stringify({error:"worker_failure",reason:error?.code==="ERR_MODULE_NOT_FOUND"?"dependency_missing":"initialization"}));
+ write(JSON.stringify({error:"worker_failure",reason:error?.code==="ERR_MODULE_NOT_FOUND"?"dependency_missing":stage}));
 }
