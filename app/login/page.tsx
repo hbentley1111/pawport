@@ -1,3 +1,5 @@
+import Link from "next/link";
+import {linkedDemo} from "@/lib/linked-demo";
 import { Brand } from "@/components/brand";
 import { AuthForm } from "@/components/forms";
 import { ShieldCheck, HeartPulse, QrCode, CalendarDays } from "lucide-react";
@@ -25,6 +27,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           <p>Make caring for them a little simpler.</p>
           {error && <p role="alert" className="feedback error">That confirmation link is invalid or expired. Try signing in, or create your account again for a new email.</p>}
           <AuthForm signInFirst={mode === "signin"} />
+          {linkedDemo && process.env.VERCEL_ENV==="preview" && process.env.VERCEL_GIT_COMMIT_REF==="everpaw-mobile" && <Link href="/demo" style={{display:"flex",alignItems:"center",justifyContent:"center",minHeight:48,color:"#76e5ff",fontWeight:600}}>Explore the interactive demo →</Link>}
           <div className="ep-entry-trust"><ShieldCheck size={17} /> Private by default. Shared on your terms.</div>
         </div>
       </section>
